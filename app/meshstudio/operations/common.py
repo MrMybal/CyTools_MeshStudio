@@ -35,6 +35,14 @@ class Services:
                 python = base_python()
                 env = engines.base_environment()
             env.update(backend.environment(ROOT))
+            from . import maintenance
+            plans = maintenance.install_plans()
+            for item in maintenance.catalogue()['models']:
+                slug = Path(item['directory']).name
+                if slug not in ('triposr', 'spar3d', 'wham', 'unirig') or backend_id not in item['backends']:
+                    continue
+                directory = maintenance.model_directory(item, plans.get(item['id']))
+                env['WHAM_ROOT' if slug == 'wham' else 'CYTOOLS_'+slug.upper()+'_MODEL_DIR'] = str(directory)
             return WorkerHost(backend_id, [python, backend.worker_script()], cwd=APP, env=env,
                               log_path=LOGS / f'worker-{backend_id}.log',
                               idle_seconds=backend.idle_seconds, startup_timeout=300)

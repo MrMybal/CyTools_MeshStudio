@@ -111,7 +111,7 @@ adaptations, source hashes and reproducible refresh instructions.
 Windows x64 source installation uses the pinned native platform wheel:
 
 ```powershell
-python -m pip install "cytools-core==0.12.0" --find-links app/packages
+python -m pip install "cytools-core==0.14.1" --find-links app/packages
 ```
 
 The same wheel and SHA-256 are included in `app/packages/native-core.json`.
@@ -132,3 +132,12 @@ explicitly by `--python`. The builder reads committed application sources, verif
 the official Python archive, selects the tested base dependencies, includes the
 native Core library and notices, and excludes user data and optional model engines.
 No GitHub workflow is required.
+
+## Shared models with CyModelHub
+
+CyToolsCore 0.14.1 registers the application's detected local models with CyModelHub
+in the background at startup. The application can read verified compatible weights at
+their shared paths. Use Options to inspect or refresh the catalogue, or use
+`model_hub_sync_status` and `model_hub_sync` through CLI/MCP. Install CyModelHub separately.
+
+Direct shared-path loading is available for TripoSR, SPAR3D, WHAM and UniRig. Other engines use their existing local paths.

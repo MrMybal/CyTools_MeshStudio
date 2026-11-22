@@ -1,5 +1,10 @@
 # CyTools MeshStudio — notes de version
 
+## 0.1.7
+
+Enregistre les modèles locaux dans CyModelHub au démarrage et réutilise les chemins partagés vérifiés.
+
+
 [English](VERSION.md) · [README](README.fr.md)
 
 ## Application publiée

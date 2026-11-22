@@ -22,7 +22,7 @@ isolate_native_output()
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'runtime' / 'sources' / 'TripoSR'
 MODELS = ROOT / 'data' / 'models'
-MODEL_DIR = MODELS / 'triposr'
+MODEL_DIR = Path(os.getenv('CYTOOLS_TRIPOSR_MODEL_DIR') or MODELS / 'triposr')
 CACHE = MODELS / 'triposr-cache'
 MODEL_ID = 'stabilityai/TripoSR'
 MODEL_REVISION = '5b521936b01fbe1890f6f9baed0254ab6351c04a'

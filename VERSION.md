@@ -1,5 +1,10 @@
 # CyTools MeshStudio — version notes
 
+## 0.1.7
+
+Register detected local models with CyModelHub on startup and reuse verified shared paths.
+
+
 [Français](VERSION.fr.md) · [README](README.md)
 
 ## Published application

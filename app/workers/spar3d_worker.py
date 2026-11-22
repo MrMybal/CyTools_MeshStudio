@@ -20,7 +20,7 @@ isolate_native_output()
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'runtime' / 'sources' / 'SPAR3D'
 MODELS = ROOT / 'data' / 'models'
-MODEL_DIR = MODELS / 'spar3d'
+MODEL_DIR = Path(os.getenv('CYTOOLS_SPAR3D_MODEL_DIR') or MODELS / 'spar3d')
 CACHE = MODELS / 'spar3d-cache'
 MODEL_ID = 'stabilityai/stable-point-aware-3d'
 

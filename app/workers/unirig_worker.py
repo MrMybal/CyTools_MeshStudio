@@ -25,7 +25,7 @@ isolate_native_output()
 WORKERS = Path(__file__).resolve().parent
 ROOT = WORKERS.parent.parent
 SOURCE = ROOT / 'runtime' / 'sources' / 'UniRig'
-MODELS = ROOT / 'data' / 'models' / 'unirig'
+MODELS = Path(os.getenv('CYTOOLS_UNIRIG_MODEL_DIR') or ROOT / 'data' / 'models' / 'unirig')
 
 STAGES = (('extract', 'Extracting the geometry', 10.0),
           ('skeleton', 'Predicting the skeleton', 35.0),

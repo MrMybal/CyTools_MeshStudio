@@ -48,6 +48,29 @@ def plan_files(plan):
             yield item['target'], item['label']
 
 
+def model_package(item, plan=None):
+    from cytools_core.model_assets import package
+    checks = {row['path']: row for row in item.get('verify', []) if not row['path'].startswith('.cache/')}
+    for name, _ in plan_files(plan or {}):
+        checks.setdefault(name, {'path': name})
+    source = item.get('source', {})
+    return package(item['name'], checks.values(), repository=source.get('repository', ''),
+                   revision=item.get('revision', '') if item.get('revisionKnown') else '')
+
+
+def model_directory(item, plan=None):
+    from shared_models import assets
+    from cytools_core.model_assets import present
+    local = ROOT/item['directory']
+    contract = model_package(item, plan)
+    if present(local, contract['files']):
+        return local
+    # These workers have explicit path overrides and read their weights in place.
+    if Path(item['directory']).name in ('triposr', 'spar3d', 'wham', 'unirig'):
+        return assets.shared_root(contract) or local
+    return local
+
+
 def model_state(item, plan=None):
     """Installed, partial or missing, decided from the files on disk.
 
@@ -55,11 +78,13 @@ def model_state(item, plan=None):
     installed has nothing to check. Its install plan does list the files it needs, and those
     are what decides the state here: a half-downloaded model must not read as ready.
     """
-    directory = ROOT / item['directory']
+    directory = model_directory(item, plan)
     if not directory.is_dir():
         return 'NotInstalled', [name for name, _ in plan_files(plan or {})]
     missing = []
     for check in item.get('verify', []):
+        if check['path'].startswith('.cache/'):
+            continue
         path = directory / check['path']
         if not path.is_file():
             missing.append(check['path'])
@@ -89,7 +114,7 @@ def register(runtime, services):
             if installed_only and state != 'Installed':
                 continue
             total += item['sizeBytes']
-            directory = ROOT / item['directory']
+            directory = model_directory(item, plan)
             manual = [{'target': entry['target'], 'label': entry['label'],
                        'page': entry.get('page', ''), 'note': entry.get('note', ''),
                        'accepts': entry.get('accepts', []),
