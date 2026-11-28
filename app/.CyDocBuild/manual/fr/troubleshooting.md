@@ -5,8 +5,14 @@ description: Identifiez un échec d’installation ou de traitement et conservez
 section: Guide
 order: 70
 parent: overview
-sourceRevision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+sourceRevision: 104ab2ed63ec9ef0
 ---
+
+## Le maillage paraît plat ou sans texture {#first-check}
+
+Ouvrez le résultat texturé dans la **visionneuse 3D** et désactivez le filaire. Essayez un autre éclairage et vérifiez que le matériau exporté et ses textures sont présents.
 
 ## Un modèle ou un moteur est indisponible {#installation}
 

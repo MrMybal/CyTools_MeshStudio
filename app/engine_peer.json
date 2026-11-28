@@ -1,0 +1,15 @@
+{
+  "mesh_inspect": {
+    "files": [
+      "mesh_file"
+    ]
+  },
+  "image_to_mesh_triposr": {
+    "files": [
+      "image_file"
+    ],
+    "hostOnly": [
+      "subject_set"
+    ]
+  }
+}

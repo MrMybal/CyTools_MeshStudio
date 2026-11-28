@@ -254,3 +254,5 @@ Dans la CLI ou via MCP, utilisez `model_hub_sync_status` pour consulter le résu
 et l’intégrité d’un modèle.
 
 TripoSR, SPAR3D, WHAM et UniRig chargent directement depuis un chemin partagé.
+
+[Moteurs locaux et distants CyEIP](app/Docs/EnginePeer.fr.md).

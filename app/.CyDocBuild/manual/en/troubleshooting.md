@@ -5,8 +5,14 @@ description: Find a failed installation or operation and preserve useful results
 section: Guide
 order: 70
 parent: overview
-revision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+revision: 104ab2ed63ec9ef0
 ---
+
+## A mesh looks flat or untextured {#first-check}
+
+Open the textured output in **3D Viewer** and switch off wireframe. Try a different light preset and confirm that the exported material and its textures are present.
 
 ## A model or engine is unavailable {#installation}
 

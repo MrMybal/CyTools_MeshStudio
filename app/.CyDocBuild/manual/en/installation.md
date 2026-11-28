@@ -5,12 +5,18 @@ description: Prepare the runtime, engines and optional models.
 section: Guide
 order: 5
 parent: overview
-revision: 88be4bb5ef2d77a0
+previous: overview#getting-started
+next: guide-lisez-moi#demarrer
+revision: 69b8e7a8f44ae8f6
 ---
 
 ## Start the application {#start}
 
 Open `CyTools_MeshStudio.exe` on Windows. If the private runtime is missing, follow the installation steps in [Features and installation](doc:guide-readme). Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.
+
+### Install and update with CyInstaller {#cyinstaller-releases}
+
+Get the Windows setup or the Linux .run/.deb from [GitHub Releases](https://github.com/MrMybal/CyTools_MeshStudio/releases/latest). The complete portable ZIP contains its own updater and runs from a writable folder. Open **Updates** to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data.
 
 ## Engines and models {#models}
 

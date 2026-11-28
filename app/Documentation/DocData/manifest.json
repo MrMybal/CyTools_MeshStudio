@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "CyTools_MeshStudio",
   "logo": "assets/app-logo.png",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "defaultLocale": "en",
   "locales": [
     {
@@ -137,6 +137,43 @@
         "code-2-L1",
         "code-2-L2"
       ],
+      "searchSections": [
+        {
+          "anchor": "workflows",
+          "start": 12,
+          "end": 401
+        },
+        {
+          "anchor": "the-shared-front-end",
+          "start": 425,
+          "end": 1392
+        },
+        {
+          "anchor": "feeding-a-step-from-another",
+          "start": 1423,
+          "end": 2566
+        },
+        {
+          "anchor": "what-a-folder-means-input-mode",
+          "start": 2601,
+          "end": 3231
+        },
+        {
+          "anchor": "when-a-step-fails-continue-on-error",
+          "start": 3271,
+          "end": 3670
+        },
+        {
+          "anchor": "the-workflows-shipped-in-data-workflows",
+          "start": 3713,
+          "end": 5173
+        },
+        {
+          "anchor": "resources",
+          "start": 5186,
+          "end": 5450
+        }
+      ],
       "languages": [
         "text",
         "json"
@@ -153,6 +190,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "revision": "11ce39d4095d0a37",
       "locale": "en",
       "html": "<h2 id=\"cytools-meshstudio\">CyTools_MeshStudio<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/cytools-meshstudio\" aria-label=\"Link to CyTools_MeshStudio\">#</a></h2><p>MeshStudio combines reconstruction, view generation, remeshing, UVs, PBR texturing, rigging, motion, editing and inspection. Workflows chain these operations for a single input or a folder.</p>\n<h2 id=\"demarrer\">Start<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/demarrer\" aria-label=\"Link to Start\">#</a></h2><p>Double-click on CyTools_MeshStudio.exe. The Dear ImGui interface opens directly, without a terminal and without JSON to edit. It starts in English; choose Options → Language → French to switch it to French — the entire interface is translated, including parameter tooltips.</p>\n<p>Since the GitHub release: decompress <code>CyTools_MeshStudio-&lt;version&gt;-windows-x64.zip</code> into a short path (QuadWild fails beyond about 240 characters of path, and the tool tells you instead of running), then double-click the executable. Nothing needs to be installed: the archive contains the application, a bundled Python 3.12 with its packages, <code>uv</code>, and the two native geometry engine programs. The engines and weights are built and downloaded from the Installation tab (several dozen gigabytes in total).</p>\n<p>On Linux, <code>CyTools_MeshStudio.sh</code> launches the same interface, but nothing has been executed on Linux here: see the limitations at the end of the file.</p>\n<h2 id=\"les-pages\">Pages<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/les-pages\" aria-label=\"Link to Pages\">#</a></h2><p>Since version 0.1.2, pages open from the sidebar, in two groups: &#39;Workspace&#39; (Tools, Workflows, 3D View) and &#39;System&#39; (Installation, Updates, Log, Advanced Operations, Options). The status bar at the bottom shows the current task or the last error. Tool, workflow, and model lists have a search field.</p>\n<ul>\n<li>Tools: the 40 operations, organized by usage (Reconstruction, Views, Topology, UV, Texturing, Editing, Inspection, Rigging, Movement, Workflow, Maintenance). Each operation has its true controls, advanced settings folded away, the choice of engine when there are multiple, real progress, cancellation, and its results.</li>\n<li>Workflows: chain these operations, choose what each step receives from the previous one, record the chain and replay it on a file or an entire folder.</li>\n<li>Installation: the state of each engine and each model — installed or not, size, license, restricted access — with buttons to install or repair an engine, install the weights of a missing model, and import a file whose license you accept personally (the application never asks for these sites&#39; credentials: it imports the file you have downloaded).</li>\n<li>Updates: the three feeds (application, engines, weights). For the application: check a published version on GitHub (repository <code>MrMybal/CyTools_MeshStudio</code>, declared in the manifest and modifiable in the tab), prepare it, activate it at the next start, and revert. Nothing is replaced while the application runs, and <code>data/</code> is never touched.</li>\n<li>3D View: the result opens automatically there; orbital or free camera, scenes and lighting.</li>\n<li>Application Log, Advanced Operations and Options (language, theme among the five of CyUI, compact or comfortable density, text size, licenses, saving and reloading the configuration).</li>\n</ul>\n<h2 id=\"localmesh-une-image-vers-un-modele-de-production\">LocalMesh+ : an image towards a production model<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/localmesh-une-image-vers-un-modele-de-production\" aria-label=\"Link to LocalMesh+ : an image towards a production model\">#</a></h2><p>Two workflows go further than LocalMesh alone:</p>\n<ul>\n<li><p>Image to production mesh (LocalMesh+): background removal → LocalMesh in quality <code>high</code> (the detailed model, kept for comparison) → reduction to 60,000 faces → quads aligned on the forms by QuadWild → 4K texture generated by TRELLIS.2 for this precise quad mesh, with a baked normal map from the detailed model. OBJ keeps the quads; GLB is triangulated, as glTF requires.</p>\n</li>\n<li><p>Option « refine » (unchecked by default, in the steps list): TRELLIS.2 regenerates the detail of the LocalMesh model on the 1536 grid while keeping its form before the reduction and quads; the normal map is then baked from this refined model. It also exists alone: Refine a mesh with TRELLIS.2 (LocalMesh), on any aligned mesh. Unchecked, the step lets the LocalMesh model pass as is.</p>\n</li>\n<li><p>Image to production mesh with generated views (experimental): the same chain, but Wonder3D generates first the right, the left, and the back. Only for a well-right-facing view: on an airplane viewed from three-quarters above, the generated views were tilted and the merged form deformed (the quads and the texture followed to within 0.1% accuracy).</p>\n</li>\n<li><p>Image to production mesh with Hi3DGen: the same chain, with Hi3DGen (Stable-X) for the form: the image becomes a clear normal map (StableNormal YOSO), then a mesh (TRELLIS v1 re-trained on normal maps, 256 grid). Check « refine » to regenerate the detail on the 1536 grid before the quads and texture. Hi3DGen also exists alone: Image to mesh (Hi3DGen), Tools tab, Reconstruction category.</p>\n</li>\n</ul>\n<h2 id=\"les-autres-workflows-fournis\">The other provided workflows<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/les-autres-workflows-fournis\" aria-label=\"Link to The other provided workflows\">#</a></h2><table>\n<thead>\n<tr>\n<th>Workflow</th>\n<th>Input</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Image to quick preview (LocalMesh draft)</td>\n<td>an image</td>\n<td>a first glimpse in about a minute, before a long calculation</td>\n</tr>\n<tr>\n<td>Image to maximum-quality mesh (LocalMesh max)</td>\n<td>an image</td>\n<td>grid 1536, 400 000 faces, atlas 8K ; close other programs that occupy the GPU</td>\n</tr>\n<tr>\n<td>Image to game asset (LocalMesh, AutoRemesher)</td>\n<td>an image</td>\n<td>about 4,000 quads, 2K texture and normal map, ready for Unity, Unreal or Godot</td>\n</tr>\n<tr>\n<td>Image to rigged character (LocalMesh, UniRig)</td>\n<td>an image</td>\n<td>the same asset with about 6,000 quads, then skeleton and skinning UniRig</td>\n</tr>\n<tr>\n<td>Image to 3D print (STL)</td>\n<td>an image</td>\n<td>larger piece, holes closed, Z up, 100 mm high, STL</td>\n</tr>\n<tr>\n<td><em>Compare the shape engines on one image</em></td>\n<td>an image</td>\n<td>the same background-removed input given to TripoSR, SPAR3D, Hi3DGen and LocalMesh; a failed engine does not stop the others</td>\n</tr>\n<tr>\n<td>Four photos to production mesh (LocalMesh+)</td>\n<td>a folder of four photos</td>\n<td>the production pipeline, starting from real photos of all four sides</td>\n</tr>\n<tr>\n<td>Photos to textured mesh</td>\n<td>a folder of four photos</td>\n<td>LocalMesh <code>high</code> in four views</td>\n</tr>\n<tr>\n<td>Mesh to game asset</td>\n<td>a textured mesh</td>\n<td>about 4,000 quads, with its own texture applied to it</td>\n</tr>\n<tr>\n<td>Retopologize a textured mesh (QuadWild, texture kept)</td>\n<td>a textured mesh</td>\n<td>quads QuadWild, sa propre texture appliquée dessus, map normale depuis l&#39;original</td>\n</tr>\n</tbody></table>\n<p>Four photos of the same subject: put them alone in a folder, named according to their side (<code>statue-front.jpg</code>, <code>statue-droite.jpg</code>, <code>statue-gauche.jpg</code>, <code>statue-dos.jpg</code>; <code>face</code>, <code>right</code>, <code>left</code>, <code>back</code> also work), then choose this folder in Entry › Folder. These workflows take the files from the folder together (setting Files from folder, saved with the workflow); the others do an execution per file.</p>\n<p>To start: go to the Workflows tab → select the workflow → Input › File: your image → Run the workflow. Expect several minutes of full CPU usage (LocalMesh <code>high</code>, then QuadWild on CPU, followed by the texture). The results are in the job folder, one step per subfolder numbered by its position in the workflow: <code>2-shape</code> (the LocalMesh result alone), <code>3-refine</code> (if the option is checked) and <code>6-texture</code> (<code>textured.glb</code>, <code>textured.obj</code>, the maps and <code>texture-report.json</code>).</p>\n",
@@ -185,6 +224,33 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "cytools-meshstudio",
+          "start": 21,
+          "end": 210
+        },
+        {
+          "anchor": "demarrer",
+          "start": 219,
+          "end": 1144
+        },
+        {
+          "anchor": "les-pages",
+          "start": 1153,
+          "end": 2888
+        },
+        {
+          "anchor": "localmesh-une-image-vers-un-modele-de-production",
+          "start": 2940,
+          "end": 4480
+        },
+        {
+          "anchor": "les-autres-workflows-fournis",
+          "start": 4512,
+          "end": 6615
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -215,6 +281,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 183,
+          "end": 566
+        },
+        {
+          "anchor": "requirements",
+          "start": 599,
+          "end": 1008
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -232,6 +310,8 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
       "revision": "88be4bb5ef2d77a0",
       "locale": "en",
       "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_MeshStudio.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>Each reconstruction, rigging or texturing backend has its own installation and hardware requirements. Installing one backend does not install all others. Models, engines and application updates are separate; gated weights require the user’s account and licence acceptance.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n<p>Direct loading from a shared path is supported by TripoSR, SPAR3D, WHAM and UniRig.</p>\n",
@@ -259,6 +339,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 24,
+          "end": 286
+        },
+        {
+          "anchor": "models",
+          "start": 308,
+          "end": 819
+        },
+        {
+          "anchor": "storage",
+          "start": 830,
+          "end": 1069
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1102,
+          "end": 1704
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -292,6 +394,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 28,
+          "end": 229
+        },
+        {
+          "anchor": "models",
+          "start": 260,
+          "end": 490
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -317,13 +431,20 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "navigate",
+          "start": 11,
+          "end": 233
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [
         "assets/studio-knot-demo.glb"
       ],
       "links": [],
-      "kind": "media"
+      "kind": "guide"
     },
     {
       "id": "operation-activate-update",
@@ -355,6 +476,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 292,
+          "end": 402
+        },
+        {
+          "anchor": "returns",
+          "start": 413,
+          "end": 835
+        },
+        {
+          "anchor": "behaviour",
+          "start": 859,
+          "end": 1042
+        }
       ],
       "languages": [
         "powershell"
@@ -395,6 +533,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 149,
+          "end": 5453
+        },
+        {
+          "anchor": "returns",
+          "start": 5464,
+          "end": 6271
+        },
+        {
+          "anchor": "behaviour",
+          "start": 6295,
+          "end": 6470
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -433,6 +588,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 250,
+          "end": 604
+        },
+        {
+          "anchor": "returns",
+          "start": 615,
+          "end": 846
+        },
+        {
+          "anchor": "behaviour",
+          "start": 870,
+          "end": 1043
+        }
       ],
       "languages": [
         "powershell"
@@ -473,6 +645,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 438,
+          "end": 940
+        },
+        {
+          "anchor": "returns",
+          "start": 951,
+          "end": 1448
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1472,
+          "end": 1650
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -511,6 +700,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 297,
+          "end": 9476
+        },
+        {
+          "anchor": "returns",
+          "start": 9487,
+          "end": 10829
+        },
+        {
+          "anchor": "behaviour",
+          "start": 10853,
+          "end": 11030
+        }
       ],
       "languages": [
         "powershell"
@@ -551,6 +757,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 166,
+          "end": 359
+        },
+        {
+          "anchor": "returns",
+          "start": 370,
+          "end": 690
+        },
+        {
+          "anchor": "behaviour",
+          "start": 714,
+          "end": 890
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -589,6 +812,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 443,
+          "end": 1445
+        },
+        {
+          "anchor": "returns",
+          "start": 1456,
+          "end": 2075
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2099,
+          "end": 2281
+        }
       ],
       "languages": [
         "powershell"
@@ -629,6 +869,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 130,
+          "end": 1197
+        },
+        {
+          "anchor": "returns",
+          "start": 1208,
+          "end": 2212
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2236,
+          "end": 2416
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -667,6 +924,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 204,
+          "end": 1950
+        },
+        {
+          "anchor": "returns",
+          "start": 1961,
+          "end": 3414
+        },
+        {
+          "anchor": "behaviour",
+          "start": 3438,
+          "end": 3620
+        }
       ],
       "languages": [
         "powershell"
@@ -707,6 +981,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 254,
+          "end": 526
+        },
+        {
+          "anchor": "returns",
+          "start": 537,
+          "end": 800
+        },
+        {
+          "anchor": "behaviour",
+          "start": 824,
+          "end": 1009
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -745,6 +1036,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 186,
+          "end": 662
+        },
+        {
+          "anchor": "returns",
+          "start": 673,
+          "end": 1123
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1147,
+          "end": 1322
+        }
       ],
       "languages": [
         "powershell"
@@ -785,6 +1093,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 240,
+          "end": 514
+        },
+        {
+          "anchor": "returns",
+          "start": 525,
+          "end": 937
+        },
+        {
+          "anchor": "behaviour",
+          "start": 961,
+          "end": 1135
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -823,6 +1148,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 135,
+          "end": 290
+        },
+        {
+          "anchor": "returns",
+          "start": 301,
+          "end": 482
+        },
+        {
+          "anchor": "behaviour",
+          "start": 506,
+          "end": 685
+        }
       ],
       "languages": [
         "powershell"
@@ -863,6 +1205,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 102,
+          "end": 217
+        },
+        {
+          "anchor": "returns",
+          "start": 228,
+          "end": 361
+        },
+        {
+          "anchor": "behaviour",
+          "start": 385,
+          "end": 567
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -901,6 +1260,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 129,
+          "end": 565
+        },
+        {
+          "anchor": "returns",
+          "start": 576,
+          "end": 841
+        },
+        {
+          "anchor": "behaviour",
+          "start": 865,
+          "end": 1039
+        }
       ],
       "languages": [
         "powershell"
@@ -941,6 +1317,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 227,
+          "end": 683
+        },
+        {
+          "anchor": "returns",
+          "start": 694,
+          "end": 1062
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1086,
+          "end": 1257
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -979,6 +1372,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 132,
+          "end": 257
+        },
+        {
+          "anchor": "returns",
+          "start": 268,
+          "end": 1394
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1418,
+          "end": 1592
+        }
       ],
       "languages": [
         "powershell"
@@ -1019,6 +1429,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 93,
+          "end": 360
+        },
+        {
+          "anchor": "returns",
+          "start": 371,
+          "end": 719
+        },
+        {
+          "anchor": "behaviour",
+          "start": 743,
+          "end": 914
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1057,6 +1484,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 287,
+          "end": 3597
+        },
+        {
+          "anchor": "returns",
+          "start": 3608,
+          "end": 4389
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4413,
+          "end": 4588
+        }
       ],
       "languages": [
         "powershell"
@@ -1097,6 +1541,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 282,
+          "end": 1139
+        },
+        {
+          "anchor": "returns",
+          "start": 1150,
+          "end": 1622
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1646,
+          "end": 1830
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1135,6 +1596,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 473,
+          "end": 1651
+        },
+        {
+          "anchor": "returns",
+          "start": 1662,
+          "end": 2182
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2206,
+          "end": 2378
+        }
       ],
       "languages": [
         "powershell"
@@ -1175,6 +1653,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 206,
+          "end": 821
+        },
+        {
+          "anchor": "returns",
+          "start": 832,
+          "end": 1362
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1386,
+          "end": 1567
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1213,6 +1708,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 204,
+          "end": 672
+        },
+        {
+          "anchor": "returns",
+          "start": 683,
+          "end": 1145
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1169,
+          "end": 1347
+        }
       ],
       "languages": [
         "powershell"
@@ -1253,6 +1765,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 179,
+          "end": 382
+        },
+        {
+          "anchor": "returns",
+          "start": 393,
+          "end": 824
+        },
+        {
+          "anchor": "behaviour",
+          "start": 848,
+          "end": 1031
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1291,6 +1820,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 180,
+          "end": 933
+        },
+        {
+          "anchor": "returns",
+          "start": 944,
+          "end": 1324
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1348,
+          "end": 1528
+        }
       ],
       "languages": [
         "powershell"
@@ -1331,6 +1877,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 116,
+          "end": 311
+        },
+        {
+          "anchor": "returns",
+          "start": 322,
+          "end": 482
+        },
+        {
+          "anchor": "behaviour",
+          "start": 506,
+          "end": 687
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1369,6 +1932,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 115,
+          "end": 1217
+        },
+        {
+          "anchor": "returns",
+          "start": 1228,
+          "end": 1506
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1530,
+          "end": 1702
+        }
       ],
       "languages": [
         "powershell"
@@ -1409,6 +1989,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 228,
+          "end": 494
+        },
+        {
+          "anchor": "returns",
+          "start": 505,
+          "end": 973
+        },
+        {
+          "anchor": "behaviour",
+          "start": 997,
+          "end": 1170
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1447,6 +2044,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 478,
+          "end": 2087
+        },
+        {
+          "anchor": "returns",
+          "start": 2098,
+          "end": 2980
+        },
+        {
+          "anchor": "behaviour",
+          "start": 3004,
+          "end": 3177
+        }
       ],
       "languages": [
         "powershell"
@@ -1487,6 +2101,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 272,
+          "end": 2169
+        },
+        {
+          "anchor": "returns",
+          "start": 2180,
+          "end": 4112
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4136,
+          "end": 4308
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1525,6 +2156,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 247,
+          "end": 364
+        },
+        {
+          "anchor": "returns",
+          "start": 375,
+          "end": 754
+        },
+        {
+          "anchor": "behaviour",
+          "start": 778,
+          "end": 959
+        }
       ],
       "languages": [
         "powershell"
@@ -1565,6 +2213,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 101,
+          "end": 794
+        },
+        {
+          "anchor": "returns",
+          "start": 805,
+          "end": 1401
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1425,
+          "end": 1598
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1603,6 +2268,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 79,
+          "end": 772
+        },
+        {
+          "anchor": "returns",
+          "start": 783,
+          "end": 1379
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1403,
+          "end": 1576
+        }
       ],
       "languages": [
         "powershell"
@@ -1643,6 +2325,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 88,
+          "end": 186
+        },
+        {
+          "anchor": "returns",
+          "start": 197,
+          "end": 595
+        },
+        {
+          "anchor": "behaviour",
+          "start": 619,
+          "end": 790
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1681,6 +2380,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 102,
+          "end": 758
+        },
+        {
+          "anchor": "returns",
+          "start": 769,
+          "end": 1032
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1056,
+          "end": 1229
+        }
       ],
       "languages": [
         "powershell"
@@ -1721,6 +2437,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 113,
+          "end": 3632
+        },
+        {
+          "anchor": "returns",
+          "start": 3643,
+          "end": 4556
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4580,
+          "end": 4773
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1759,6 +2492,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 141,
+          "end": 3684
+        },
+        {
+          "anchor": "returns",
+          "start": 3695,
+          "end": 4608
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4632,
+          "end": 4820
+        }
       ],
       "languages": [
         "powershell"
@@ -1799,6 +2549,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 145,
+          "end": 2126
+        },
+        {
+          "anchor": "returns",
+          "start": 2137,
+          "end": 3050
+        },
+        {
+          "anchor": "behaviour",
+          "start": 3074,
+          "end": 3246
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1838,6 +2605,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 120,
+          "end": 3920
+        },
+        {
+          "anchor": "returns",
+          "start": 3931,
+          "end": 4844
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4868,
+          "end": 5048
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1876,6 +2660,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 126,
+          "end": 1518
+        },
+        {
+          "anchor": "returns",
+          "start": 1529,
+          "end": 1926
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1950,
+          "end": 2129
+        }
       ],
       "languages": [
         "powershell"
@@ -1935,6 +2736,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 15,
+          "end": 350
+        },
+        {
+          "anchor": "mcp",
+          "start": 357,
+          "end": 562
+        },
+        {
+          "anchor": "task-files",
+          "start": 576,
+          "end": 780
+        },
+        {
+          "anchor": "operations",
+          "start": 794,
+          "end": 1372
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1396,
+          "end": 2380
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2400,
+          "end": 4110
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1990,10 +2823,12 @@
       "description": "Reconstruct meshes from images, prepare views, remesh, unwrap UVs, texture, rig and inspect 3D assets. Run one operation or chain compatible operations in a workflow.",
       "section": "Guide",
       "order": 0,
-      "revision": "8db246d396ba0e08",
+      "previous": "",
+      "next": "installation#start",
+      "revision": "ac76b325dbd3d27b",
       "locale": "en",
-      "html": "<p>Reconstruct meshes from images, prepare views, remesh, unwrap UVs, texture, rig and inspect 3D assets. Run one operation or chain compatible operations in a workflow.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><ol>\n<li>Choose the workspace and backend for your source images, video or mesh. Install its engine and weights if required.</li>\n<li>Provide the inputs, select the model and device, and adjust the parameters. Use a workflow when several stages must be chained.</li>\n<li>Inspect the generated mesh in the 3D viewer. Orbit, pan and zoom before exporting; inspect textures and topology after remeshing or baking.</li>\n</ol>\n<p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
-      "text": "Reconstruct meshes from images, prepare views, remesh, unwrap UVs, texture, rig and inspect 3D assets. Run one operation or chain compatible operations in a workflow. Getting started # Choose the workspace and backend for your source images, video or mesh. Install its engine and weights if required. Provide the inputs, select the model and device, and adjust the parameters. Use a workflow when several stages must be chained. Inspect the generated mesh in the 3D viewer. Orbit, pan and zoom before exporting; inspect textures and topology after remeshing or baking. Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
+      "html": "<p>Reconstruct meshes from images, prepare views, remesh, unwrap UVs, texture, rig and inspect 3D assets. Run one operation or chain compatible operations in a workflow.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><p>Work through this sequence with a short or disposable example before running a large job.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Choose an operation</strong><p>Choose the workspace and backend for your source images, video or mesh. Install its engine and weights if required.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The operation lists its required files, engine and model.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>Start with the viewer for an existing mesh. Install an engine only for an operation that needs it.</p>\n</div></details></li><li><strong class=\"step-title\">Run the operation</strong><p>Provide the inputs, select the model and device, and adjust the parameters. Use a workflow when several stages must be chained.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The job reports progress and exposes a result when done.</p>\n</div></li><li><strong class=\"step-title\">Inspect and export</strong><p>Inspect the generated mesh in the 3D viewer. Orbit, pan and zoom before exporting; inspect textures and topology after remeshing or baking.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The 3D preview shows the result before you keep a separate copy.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"First workflow\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Choose an operation</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Run the operation</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Inspect and export</tspan></text></svg><figcaption>First workflow</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Read the diagram explanation</summary><p>See what comes before the first result.</p><p>Elements: Choose an operation · Run the operation · Inspect and export</p><ol><li>Choose an operation → Run the operation</li><li>Run the operation → Inspect and export</li></ol></details></figure><p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
+      "text": "Reconstruct meshes from images, prepare views, remesh, unwrap UVs, texture, rig and inspect 3D assets. Run one operation or chain compatible operations in a workflow. Getting started # Work through this sequence with a short or disposable example before running a large job. Choose an operation Choose the workspace and backend for your source images, video or mesh. Install its engine and weights if required. Expected result The operation lists its required files, engine and model. If this step fails Start with the viewer for an existing mesh. Install an engine only for an operation that needs it. Run the operation Provide the inputs, select the model and device, and adjust the parameters. Use a workflow when several stages must be chained. Expected result The job reports progress and exposes a result when done. Inspect and export Inspect the generated mesh in the 3D viewer. Orbit, pan and zoom before exporting; inspect textures and topology after remeshing or baking. Expected result The 3D preview shows the result before you keep a separate copy. Choose an operation Run the operation Inspect and export First workflow Read the diagram explanation See what comes before the first result. Elements: Choose an operation · Run the operation · Inspect and export Choose an operation → Run the operation Run the operation → Inspect and export Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
       "headings": [
         {
           "id": "getting-started",
@@ -2007,6 +2842,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 185,
+          "end": 1374
+        },
+        {
+          "anchor": "topics",
+          "start": 1392,
+          "end": 1484
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2040,7 +2887,7 @@
         "assets/ed2700247dd4d362.png"
       ],
       "links": [],
-      "kind": "media"
+      "kind": "guide"
     },
     {
       "id": "settings",
@@ -2071,6 +2918,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 13,
+          "end": 208
+        },
+        {
+          "anchor": "configurations",
+          "start": 225,
+          "end": 618
+        },
+        {
+          "anchor": "help",
+          "start": 637,
+          "end": 848
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2084,11 +2948,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "revision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "revision": "104ab2ed63ec9ef0",
       "locale": "en",
-      "html": "<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
-      "text": "A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
+      "html": "<h2 id=\"first-check\">A mesh looks flat or untextured<a class=\"heading-anchor\" href=\"#/en/troubleshooting/first-check\" aria-label=\"Link to A mesh looks flat or untextured\">#</a></h2><p>Open the textured output in <strong>3D Viewer</strong> and switch off wireframe. Try a different light preset and confirm that the exported material and its textures are present.</p>\n<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
+      "text": "A mesh looks flat or untextured # Open the textured output in 3D Viewer and switch off wireframe. Try a different light preset and confirm that the exported material and its textures are present. A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "A mesh looks flat or untextured",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "A model or engine is unavailable",
@@ -2106,6 +2977,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 34,
+          "end": 195
+        },
+        {
+          "anchor": "installation",
+          "start": 231,
+          "end": 484
+        },
+        {
+          "anchor": "jobs",
+          "start": 517,
+          "end": 823
+        },
+        {
+          "anchor": "outputs",
+          "start": 842,
+          "end": 1074
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2168,6 +3061,43 @@
         "code-2-L1",
         "code-2-L2"
       ],
+      "searchSections": [
+        {
+          "anchor": "workflows",
+          "start": 18,
+          "end": 519
+        },
+        {
+          "anchor": "the-shared-front-end",
+          "start": 552,
+          "end": 1638
+        },
+        {
+          "anchor": "feeding-a-step-from-another",
+          "start": 1684,
+          "end": 2955
+        },
+        {
+          "anchor": "what-a-folder-means-input-mode",
+          "start": 2997,
+          "end": 3701
+        },
+        {
+          "anchor": "when-a-step-fails-continue-on-error",
+          "start": 3747,
+          "end": 4225
+        },
+        {
+          "anchor": "the-workflows-shipped-in-data-workflows",
+          "start": 4270,
+          "end": 5886
+        },
+        {
+          "anchor": "resources",
+          "start": 5900,
+          "end": 6198
+        }
+      ],
       "languages": [
         "text",
         "json"
@@ -2185,6 +3115,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "sourceRevision": "11ce39d4095d0a37",
       "locale": "fr",
       "html": "<h2 id=\"cytools-meshstudio\">CyTools_MeshStudio<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/cytools-meshstudio\" aria-label=\"Lien vers CyTools_MeshStudio\">#</a></h2><p>MeshStudio réunit la reconstruction, la génération de vues, le remeshing, les UV, les textures PBR, le rigging, le mouvement, l’édition et l’inspection. Les workflows enchaînent ces opérations sur une entrée ou un dossier.</p>\n<h2 id=\"demarrer\">Démarrer<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/demarrer\" aria-label=\"Lien vers Démarrer\">#</a></h2><p>Double-cliquer sur <strong>CyTools_MeshStudio.exe</strong>. L&#39;interface Dear ImGui s&#39;ouvre directement, sans terminal et sans JSON à éditer. Elle démarre en anglais ; choisir <strong>Options → Langue → Français</strong> pour la passer en français — toute l&#39;interface est traduite, infobulles des paramètres comprises.</p>\n<p>Depuis la release GitHub : décompresser <code>CyTools_MeshStudio-&lt;version&gt;-windows-x64.zip</code> dans un dossier au chemin court (QuadWild échoue au-delà d&#39;environ 240 caractères de chemin, et l&#39;outil le dit au lieu de le lancer), puis double-cliquer sur l&#39;exécutable. Rien n&#39;est à installer : l&#39;archive contient l&#39;application, un Python 3.12 embarqué avec ses paquets, <code>uv</code> et les deux programmes natifs du moteur géométrie. Les moteurs et les poids, eux, se construisent et se téléchargent depuis l&#39;onglet <strong>Installation</strong> (plusieurs dizaines de Go au total).</p>\n<p>Sous Linux, <code>CyTools_MeshStudio.sh</code> lance la même interface, mais rien n&#39;a été exécuté sur Linux ici : voir les limites en fin de fichier.</p>\n<h2 id=\"les-pages\">Les pages<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/les-pages\" aria-label=\"Lien vers Les pages\">#</a></h2><p>Depuis la 0.1.2, les pages s&#39;ouvrent depuis la barre latérale, en deux groupes : « Espace de travail » (Outils, Workflows, Vue 3D) et « Système » (Installation, Mises à jour, Journal, Opérations avancées, Options). La barre d&#39;état, en bas, montre la tâche en cours ou la dernière erreur. Les listes d&#39;outils, de workflows et de modèles ont un champ de recherche.</p>\n<ul>\n<li><strong>Outils</strong> : les 40 opérations, rangées par usage (Reconstruction, Vues, Topologie, UV, Texturation, Édition, Inspection, Rig, Mouvement, Workflow, Maintenance). Chaque opération a ses vrais contrôles, ses réglages avancés repliés, le choix du moteur quand il y en a plusieurs, la progression réelle, l&#39;annulation et ses résultats.</li>\n<li><strong>Workflows</strong> : enchaîner ces opérations, choisir ce que chaque étape reçoit de la précédente, enregistrer la chaîne et la rejouer sur un fichier ou sur un dossier entier.</li>\n<li><strong>Installation</strong> : l&#39;état de chaque moteur et de chaque modèle — installé ou non, taille, licence, accès restreint — avec les boutons pour installer ou réparer un moteur, <strong>installer les poids d&#39;un modèle absent</strong>, et importer un fichier dont la licence s&#39;accepte en personne (l&#39;application ne demande jamais les identifiants de ces sites : elle importe le fichier que vous avez téléchargé).</li>\n<li><strong>Mises à jour</strong> : les trois flux (application, moteurs, poids). Pour l&#39;application : vérifier une version publiée sur GitHub (dépôt <code>MrMybal/CyTools_MeshStudio</code>, déclaré dans le manifeste et modifiable dans l&#39;onglet), la préparer, l&#39;activer au prochain démarrage et revenir en arrière. Rien n&#39;est remplacé pendant que l&#39;application tourne, et <code>data/</code> n&#39;est jamais touché.</li>\n<li><strong>Vue 3D</strong> : le résultat s&#39;y ouvre automatiquement ; caméra orbitale ou libre, scènes et éclairages.</li>\n<li><strong>Journal de l&#39;application</strong>, <strong>Opérations avancées</strong> et <strong>Options</strong> (langue, thème parmi les cinq de CyUI, densité compacte ou confortable, taille du texte, licences, sauvegarde et rechargement de la configuration).</li>\n</ul>\n<h2 id=\"localmesh-une-image-vers-un-modele-de-production\">LocalMesh+ : une image vers un modèle de production<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/localmesh-une-image-vers-un-modele-de-production\" aria-label=\"Lien vers LocalMesh+ : une image vers un modèle de production\">#</a></h2><p>Deux workflows vont plus loin que LocalMesh seul :</p>\n<ul>\n<li><p><strong>Image to production mesh (LocalMesh+)</strong> : détourage → LocalMesh en qualité <code>high</code> (le modèle détaillé, gardé pour comparer) → allègement à 60 000 faces → quads alignés sur les formes par QuadWild → <strong>texture 4K générée par TRELLIS.2 pour ce maillage quad précis</strong>, avec une normal map cuite depuis le modèle détaillé. L&#39;OBJ garde les quads ; le GLB est triangulé, comme glTF l&#39;impose.</p>\n</li>\n<li><p><strong>Option « refine »</strong> (décochée par défaut, dans la liste des étapes) : TRELLIS.2 régénère le détail du modèle LocalMesh sur la grille 1536 en gardant sa forme, avant l&#39;allègement et les quads ; la normal map est alors cuite depuis ce modèle raffiné. Elle existe aussi seule : <em>Raffiner un maillage avec TRELLIS.2 (LocalMesh)</em>, sur n&#39;importe quel maillage aligné. Décochée, l&#39;étape laisse passer le modèle LocalMesh tel quel.</p>\n</li>\n<li><p><strong>Image to production mesh with generated views (experimental)</strong> : la même chaîne, mais Wonder3D génère d&#39;abord la droite, la gauche et le dos. <strong>Uniquement pour une vue de face bien droite</strong> : sur un avion vu de trois quarts par-dessus, les vues générées étaient inclinées et la forme fusionnée déformée (les quads et la texture, eux, l&#39;ont suivie à 0,1 % près).</p>\n</li>\n<li><p><strong>Image to production mesh with Hi3DGen</strong> : la même chaîne, avec <strong>Hi3DGen</strong> (Stable-X) pour la forme : l&#39;image devient une carte de normales nette (StableNormal YOSO), puis un maillage (TRELLIS v1 ré-entraîné sur des normales, grille 256). Cocher « refine » pour en régénérer le détail sur la grille 1536 avant les quads et la texture. Hi3DGen existe aussi seul : <em>Image vers maillage (Hi3DGen)</em>, onglet Outils, catégorie Reconstruction.</p>\n</li>\n</ul>\n<h2 id=\"les-autres-workflows-fournis\">Les autres workflows fournis<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/les-autres-workflows-fournis\" aria-label=\"Lien vers Les autres workflows fournis\">#</a></h2><table>\n<thead>\n<tr>\n<th>Workflow</th>\n<th>Entrée</th>\n<th>Pour quoi</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><em>Image to quick preview (LocalMesh draft)</em></td>\n<td>une image</td>\n<td>un premier aperçu en une minute environ, avant un long calcul</td>\n</tr>\n<tr>\n<td><em>Image to maximum-quality mesh (LocalMesh max)</em></td>\n<td>une image</td>\n<td>grille 1536, 400 000 faces, atlas 8K ; fermer les autres programmes qui occupent le GPU</td>\n</tr>\n<tr>\n<td><em>Image to game asset (LocalMesh, AutoRemesher)</em></td>\n<td>une image</td>\n<td>environ 4 000 quads, texture 2K et normal map, prêt pour Unity, Unreal ou Godot</td>\n</tr>\n<tr>\n<td><em>Image to rigged character (LocalMesh, UniRig)</em></td>\n<td>une image</td>\n<td>le même asset avec environ 6 000 quads, puis squelette et skinning UniRig</td>\n</tr>\n<tr>\n<td><em>Image to 3D print (STL)</em></td>\n<td>une image</td>\n<td>plus grande pièce, trous fermés, Z vers le haut, 100 mm de haut, STL</td>\n</tr>\n<tr>\n<td>Comparer les moteurs de forme sur une image</td>\n<td>une image</td>\n<td>le même détourage donné à TripoSR, SPAR3D, Hi3DGen et LocalMesh ; un moteur en échec n&#39;arrête pas les autres</td>\n</tr>\n<tr>\n<td><em>Four photos to production mesh (LocalMesh+)</em></td>\n<td>un dossier de quatre photos</td>\n<td>la chaîne de production, à partir de vraies photos des quatre côtés</td>\n</tr>\n<tr>\n<td><em>Photos to textured mesh</em></td>\n<td>un dossier de quatre photos</td>\n<td>LocalMesh <code>high</code> en quatre vues</td>\n</tr>\n<tr>\n<td><em>Mesh to game asset</em></td>\n<td>un maillage texturé</td>\n<td>environ 4 000 quads, sa propre texture reportée dessus</td>\n</tr>\n<tr>\n<td><em>Retopologise a textured mesh (QuadWild, texture kept)</em></td>\n<td>un maillage texturé</td>\n<td>quads QuadWild, sa propre texture reportée dessus, normal map depuis l&#39;original</td>\n</tr>\n</tbody></table>\n<p><strong>Quatre photos d&#39;un même sujet</strong> : les mettre seules dans un dossier, nommées d&#39;après leur côté (<code>statue-front.jpg</code>, <code>statue-droite.jpg</code>, <code>statue-gauche.jpg</code>, <code>statue-dos.jpg</code> ; <code>face</code>, <code>right</code>, <code>left</code>, <code>back</code> marchent aussi), puis choisir ce dossier dans <strong>Entrée › Dossier</strong>. Ces workflows prennent les fichiers du dossier <em>ensemble</em> (réglage <strong>Fichiers du dossier</strong>, enregistré avec le workflow) ; les autres font une exécution par fichier.</p>\n<p>Pour lancer : onglet <strong>Workflows</strong> → choisir le workflow → <strong>Entrée › Fichier</strong> : ton image → <strong>Exécuter le workflow</strong>. Compter plusieurs minutes de carte pleine (LocalMesh <code>high</code>, puis QuadWild sur le CPU, puis la texture). Les résultats sont dans le dossier du job, une étape par sous-dossier numéroté par sa place dans le workflow : <code>2-shape</code> (le résultat LocalMesh seul), <code>3-refine</code> (si l&#39;option est cochée) et <code>6-texture</code> (<code>textured.glb</code>, <code>textured.obj</code>, les cartes et <code>texture-report.json</code>).</p>\n",
@@ -2217,6 +3149,33 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "cytools-meshstudio",
+          "start": 21,
+          "end": 243
+        },
+        {
+          "anchor": "demarrer",
+          "start": 255,
+          "end": 1220
+        },
+        {
+          "anchor": "les-pages",
+          "start": 1233,
+          "end": 3145
+        },
+        {
+          "anchor": "localmesh-une-image-vers-un-modele-de-production",
+          "start": 3200,
+          "end": 4835
+        },
+        {
+          "anchor": "les-autres-workflows-fournis",
+          "start": 4867,
+          "end": 7053
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2248,6 +3207,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 244,
+          "end": 726
+        },
+        {
+          "anchor": "requirements",
+          "start": 755,
+          "end": 1271
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2266,6 +3237,8 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
       "sourceRevision": "88be4bb5ef2d77a0",
       "locale": "fr",
       "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_MeshStudio.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>Chaque moteur de reconstruction, de rig ou de texturage possède ses propres dépendances et besoins matériels. Installer un moteur n’installe pas les autres. Les modèles, les environnements et les mises à jour de l’application sont distincts ; des poids à accès restreint exigent le compte de l’utilisateur et son acceptation de la licence.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n<p>TripoSR, SPAR3D, WHAM et UniRig chargent directement depuis un chemin partagé.</p>\n",
@@ -2293,6 +3266,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 25,
+          "end": 282
+        },
+        {
+          "anchor": "models",
+          "start": 304,
+          "end": 918
+        },
+        {
+          "anchor": "storage",
+          "start": 930,
+          "end": 1169
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1205,
+          "end": 1902
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2301,7 +3296,7 @@
         "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide",
-      "revision": "2031aeab30da"
+      "revision": "b6de204855ff"
     },
     {
       "id": "licenses",
@@ -2327,6 +3322,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 31,
+          "end": 243
+        },
+        {
+          "anchor": "models",
+          "start": 274,
+          "end": 545
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2353,13 +3360,20 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "navigate",
+          "start": 11,
+          "end": 285
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [
         "assets/studio-knot-demo.glb"
       ],
       "links": [],
-      "kind": "media",
+      "kind": "guide",
       "revision": "ad537dfead01"
     },
     {
@@ -2392,6 +3406,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 394,
+          "end": 514
+        },
+        {
+          "anchor": "returns",
+          "start": 525,
+          "end": 999
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1024,
+          "end": 1219
+        }
       ],
       "languages": [
         "powershell"
@@ -2433,6 +3464,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 158,
+          "end": 5857
+        },
+        {
+          "anchor": "returns",
+          "start": 5868,
+          "end": 6754
+        },
+        {
+          "anchor": "behaviour",
+          "start": 6779,
+          "end": 6966
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2472,6 +3520,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 269,
+          "end": 676
+        },
+        {
+          "anchor": "returns",
+          "start": 687,
+          "end": 946
+        },
+        {
+          "anchor": "behaviour",
+          "start": 971,
+          "end": 1154
+        }
       ],
       "languages": [
         "powershell"
@@ -2513,6 +3578,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 485,
+          "end": 1017
+        },
+        {
+          "anchor": "returns",
+          "start": 1028,
+          "end": 1579
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1604,
+          "end": 1794
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2552,6 +3634,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 350,
+          "end": 10395
+        },
+        {
+          "anchor": "returns",
+          "start": 10406,
+          "end": 11927
+        },
+        {
+          "anchor": "behaviour",
+          "start": 11952,
+          "end": 12141
+        }
       ],
       "languages": [
         "powershell"
@@ -2593,6 +3692,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 181,
+          "end": 399
+        },
+        {
+          "anchor": "returns",
+          "start": 410,
+          "end": 771
+        },
+        {
+          "anchor": "behaviour",
+          "start": 796,
+          "end": 984
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2632,6 +3748,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 511,
+          "end": 1561
+        },
+        {
+          "anchor": "returns",
+          "start": 1572,
+          "end": 2266
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2291,
+          "end": 2485
+        }
       ],
       "languages": [
         "powershell"
@@ -2673,6 +3806,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 141,
+          "end": 1299
+        },
+        {
+          "anchor": "returns",
+          "start": 1310,
+          "end": 2418
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2443,
+          "end": 2635
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2712,6 +3862,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 218,
+          "end": 2107
+        },
+        {
+          "anchor": "returns",
+          "start": 2118,
+          "end": 3729
+        },
+        {
+          "anchor": "behaviour",
+          "start": 3754,
+          "end": 3948
+        }
       ],
       "languages": [
         "powershell"
@@ -2753,6 +3920,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 296,
+          "end": 801
+        },
+        {
+          "anchor": "returns",
+          "start": 812,
+          "end": 1104
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1129,
+          "end": 1326
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2792,6 +3976,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 220,
+          "end": 729
+        },
+        {
+          "anchor": "returns",
+          "start": 740,
+          "end": 1259
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1284,
+          "end": 1469
+        }
       ],
       "languages": [
         "powershell"
@@ -2833,6 +4034,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 70,
+          "end": 570
+        },
+        {
+          "anchor": "returns",
+          "start": 581,
+          "end": 1051
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1076,
+          "end": 1260
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2872,6 +4090,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 144,
+          "end": 320
+        },
+        {
+          "anchor": "returns",
+          "start": 331,
+          "end": 532
+        },
+        {
+          "anchor": "behaviour",
+          "start": 557,
+          "end": 748
+        }
       ],
       "languages": [
         "powershell"
@@ -2913,6 +4148,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 120,
+          "end": 247
+        },
+        {
+          "anchor": "returns",
+          "start": 258,
+          "end": 398
+        },
+        {
+          "anchor": "behaviour",
+          "start": 423,
+          "end": 617
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2952,6 +4204,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 130,
+          "end": 592
+        },
+        {
+          "anchor": "returns",
+          "start": 603,
+          "end": 897
+        },
+        {
+          "anchor": "behaviour",
+          "start": 922,
+          "end": 1108
+        }
       ],
       "languages": [
         "powershell"
@@ -2993,6 +4262,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 272,
+          "end": 758
+        },
+        {
+          "anchor": "returns",
+          "start": 769,
+          "end": 1166
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1191,
+          "end": 1374
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3032,6 +4318,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 154,
+          "end": 308
+        },
+        {
+          "anchor": "returns",
+          "start": 319,
+          "end": 1555
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1580,
+          "end": 1766
+        }
       ],
       "languages": [
         "powershell"
@@ -3073,6 +4376,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 101,
+          "end": 390
+        },
+        {
+          "anchor": "returns",
+          "start": 401,
+          "end": 787
+        },
+        {
+          "anchor": "behaviour",
+          "start": 812,
+          "end": 995
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3112,6 +4432,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 291,
+          "end": 3961
+        },
+        {
+          "anchor": "returns",
+          "start": 3972,
+          "end": 4842
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4867,
+          "end": 5054
+        }
       ],
       "languages": [
         "powershell"
@@ -3153,6 +4490,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 321,
+          "end": 1226
+        },
+        {
+          "anchor": "returns",
+          "start": 1237,
+          "end": 1751
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1776,
+          "end": 1972
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3192,6 +4546,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 519,
+          "end": 1829
+        },
+        {
+          "anchor": "returns",
+          "start": 1840,
+          "end": 2424
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2449,
+          "end": 2633
+        }
       ],
       "languages": [
         "powershell"
@@ -3233,6 +4604,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 250,
+          "end": 915
+        },
+        {
+          "anchor": "returns",
+          "start": 926,
+          "end": 1512
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1537,
+          "end": 1728
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3272,6 +4660,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 206,
+          "end": 717
+        },
+        {
+          "anchor": "returns",
+          "start": 728,
+          "end": 1240
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1265,
+          "end": 1453
+        }
       ],
       "languages": [
         "powershell"
@@ -3313,6 +4718,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 239,
+          "end": 474
+        },
+        {
+          "anchor": "returns",
+          "start": 485,
+          "end": 973
+        },
+        {
+          "anchor": "behaviour",
+          "start": 998,
+          "end": 1193
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3352,6 +4774,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 219,
+          "end": 1050
+        },
+        {
+          "anchor": "returns",
+          "start": 1061,
+          "end": 1491
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1516,
+          "end": 1708
+        }
       ],
       "languages": [
         "powershell"
@@ -3393,6 +4832,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 133,
+          "end": 327
+        },
+        {
+          "anchor": "returns",
+          "start": 338,
+          "end": 517
+        },
+        {
+          "anchor": "behaviour",
+          "start": 542,
+          "end": 735
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3432,6 +4888,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 120,
+          "end": 1379
+        },
+        {
+          "anchor": "returns",
+          "start": 1390,
+          "end": 1700
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1725,
+          "end": 1909
+        }
       ],
       "languages": [
         "powershell"
@@ -3473,6 +4946,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 309,
+          "end": 608
+        },
+        {
+          "anchor": "returns",
+          "start": 619,
+          "end": 1145
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1170,
+          "end": 1353
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3512,6 +5002,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 583,
+          "end": 2308
+        },
+        {
+          "anchor": "returns",
+          "start": 2319,
+          "end": 3304
+        },
+        {
+          "anchor": "behaviour",
+          "start": 3329,
+          "end": 3514
+        }
       ],
       "languages": [
         "powershell"
@@ -3553,6 +5060,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 289,
+          "end": 2368
+        },
+        {
+          "anchor": "returns",
+          "start": 2379,
+          "end": 4456
+        },
+        {
+          "anchor": "behaviour",
+          "start": 4481,
+          "end": 4665
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3592,6 +5116,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 269,
+          "end": 389
+        },
+        {
+          "anchor": "returns",
+          "start": 400,
+          "end": 829
+        },
+        {
+          "anchor": "behaviour",
+          "start": 854,
+          "end": 1047
+        }
       ],
       "languages": [
         "powershell"
@@ -3633,6 +5174,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 100,
+          "end": 857
+        },
+        {
+          "anchor": "returns",
+          "start": 868,
+          "end": 1526
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1551,
+          "end": 1734
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3672,6 +5230,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 83,
+          "end": 840
+        },
+        {
+          "anchor": "returns",
+          "start": 851,
+          "end": 1509
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1534,
+          "end": 1717
+        }
       ],
       "languages": [
         "powershell"
@@ -3713,6 +5288,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 103,
+          "end": 207
+        },
+        {
+          "anchor": "returns",
+          "start": 218,
+          "end": 660
+        },
+        {
+          "anchor": "behaviour",
+          "start": 685,
+          "end": 868
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3752,6 +5344,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 131,
+          "end": 842
+        },
+        {
+          "anchor": "returns",
+          "start": 853,
+          "end": 1142
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1167,
+          "end": 1352
+        }
       ],
       "languages": [
         "powershell"
@@ -3793,6 +5402,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 133,
+          "end": 4117
+        },
+        {
+          "anchor": "returns",
+          "start": 4128,
+          "end": 5147
+        },
+        {
+          "anchor": "behaviour",
+          "start": 5172,
+          "end": 5377
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3832,6 +5458,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 156,
+          "end": 4189
+        },
+        {
+          "anchor": "returns",
+          "start": 4200,
+          "end": 5219
+        },
+        {
+          "anchor": "behaviour",
+          "start": 5244,
+          "end": 5444
+        }
       ],
       "languages": [
         "powershell"
@@ -3873,6 +5516,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 163,
+          "end": 2408
+        },
+        {
+          "anchor": "returns",
+          "start": 2419,
+          "end": 3438
+        },
+        {
+          "anchor": "behaviour",
+          "start": 3463,
+          "end": 3647
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3913,6 +5573,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 126,
+          "end": 4407
+        },
+        {
+          "anchor": "returns",
+          "start": 4418,
+          "end": 5437
+        },
+        {
+          "anchor": "behaviour",
+          "start": 5462,
+          "end": 5654
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3952,6 +5629,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 144,
+          "end": 1728
+        },
+        {
+          "anchor": "returns",
+          "start": 1739,
+          "end": 2180
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2205,
+          "end": 2396
+        }
       ],
       "languages": [
         "powershell"
@@ -4012,6 +5706,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 20,
+          "end": 368
+        },
+        {
+          "anchor": "mcp",
+          "start": 375,
+          "end": 591
+        },
+        {
+          "anchor": "task-files",
+          "start": 614,
+          "end": 850
+        },
+        {
+          "anchor": "operations",
+          "start": 864,
+          "end": 1442
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1466,
+          "end": 2575
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2594,
+          "end": 4472
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -4068,10 +5794,12 @@
       "description": "Reconstruisez des maillages à partir d’images, préparez des vues, remaillez, dépliez les UV, texturez, riggez et inspectez des objets 3D. Lancez une opération seule ou enchaînez des opérations compatibles dans un workflow.",
       "section": "Guide",
       "order": 0,
-      "sourceRevision": "8db246d396ba0e08",
+      "previous": "",
+      "next": "installation#start",
+      "sourceRevision": "ac76b325dbd3d27b",
       "locale": "fr",
-      "html": "<p>Reconstruisez des maillages à partir d’images, préparez des vues, remaillez, dépliez les UV, texturez, riggez et inspectez des objets 3D. Lancez une opération seule ou enchaînez des opérations compatibles dans un workflow.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><ol>\n<li>Choisissez l’espace de travail et le moteur adaptés à vos images, votre vidéo ou votre maillage. Installez son environnement et ses poids si nécessaire.</li>\n<li>Fournissez les entrées, sélectionnez le modèle et le périphérique, puis réglez les paramètres. Utilisez un workflow pour enchaîner plusieurs étapes.</li>\n<li>Inspectez le maillage généré dans le lecteur 3D. Tournez, déplacez et zoomez avant d’exporter ; contrôlez les textures et la topologie après un remaillage ou un calcul de textures.</li>\n</ol>\n<p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
-      "text": "Reconstruisez des maillages à partir d’images, préparez des vues, remaillez, dépliez les UV, texturez, riggez et inspectez des objets 3D. Lancez une opération seule ou enchaînez des opérations compatibles dans un workflow. Premiers pas # Choisissez l’espace de travail et le moteur adaptés à vos images, votre vidéo ou votre maillage. Installez son environnement et ses poids si nécessaire. Fournissez les entrées, sélectionnez le modèle et le périphérique, puis réglez les paramètres. Utilisez un workflow pour enchaîner plusieurs étapes. Inspectez le maillage généré dans le lecteur 3D. Tournez, déplacez et zoomez avant d’exporter ; contrôlez les textures et la topologie après un remaillage ou un calcul de textures. Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
+      "html": "<p>Reconstruisez des maillages à partir d’images, préparez des vues, remaillez, dépliez les UV, texturez, riggez et inspectez des objets 3D. Lancez une opération seule ou enchaînez des opérations compatibles dans un workflow.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><p>Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Choisir une opération</strong><p>Choisissez l’espace de travail et le moteur adaptés à vos images, votre vidéo ou votre maillage. Installez son environnement et ses poids si nécessaire.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>L’opération indique les fichiers, le moteur et le modèle nécessaires.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Pour un maillage existant, commencez par la visionneuse. Installez un moteur si l’opération en a besoin.</p>\n</div></details></li><li><strong class=\"step-title\">Lancer l’opération</strong><p>Fournissez les entrées, sélectionnez le modèle et le périphérique, puis réglez les paramètres. Utilisez un workflow pour enchaîner plusieurs étapes.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Le traitement indique sa progression et fournit un résultat quand il est terminé.</p>\n</div></li><li><strong class=\"step-title\">Inspecter et exporter</strong><p>Inspectez le maillage généré dans le lecteur 3D. Tournez, déplacez et zoomez avant d’exporter ; contrôlez les textures et la topologie après un remaillage ou un calcul de textures.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>L’aperçu 3D montre le résultat avant de le conserver dans un autre dossier.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"Premier parcours\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Choisir une opération</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Lancer l’opération</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Inspecter et exporter</tspan></text></svg><figcaption>Premier parcours</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Lire l’explication du schéma</summary><p>Visualisez les étapes qui précèdent le premier résultat.</p><p>Éléments: Choisir une opération · Lancer l’opération · Inspecter et exporter</p><ol><li>Choisir une opération → Lancer l’opération</li><li>Lancer l’opération → Inspecter et exporter</li></ol></details></figure><p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
+      "text": "Reconstruisez des maillages à partir d’images, préparez des vues, remaillez, dépliez les UV, texturez, riggez et inspectez des objets 3D. Lancez une opération seule ou enchaînez des opérations compatibles dans un workflow. Premiers pas # Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important. Choisir une opération Choisissez l’espace de travail et le moteur adaptés à vos images, votre vidéo ou votre maillage. Installez son environnement et ses poids si nécessaire. Résultat attendu L’opération indique les fichiers, le moteur et le modèle nécessaires. Si cette étape échoue Pour un maillage existant, commencez par la visionneuse. Installez un moteur si l’opération en a besoin. Lancer l’opération Fournissez les entrées, sélectionnez le modèle et le périphérique, puis réglez les paramètres. Utilisez un workflow pour enchaîner plusieurs étapes. Résultat attendu Le traitement indique sa progression et fournit un résultat quand il est terminé. Inspecter et exporter Inspectez le maillage généré dans le lecteur 3D. Tournez, déplacez et zoomez avant d’exporter ; contrôlez les textures et la topologie après un remaillage ou un calcul de textures. Résultat attendu L’aperçu 3D montre le résultat avant de le conserver dans un autre dossier. Choisir une opération Lancer l’opération Inspecter et exporter Premier parcours Lire l’explication du schéma Visualisez les étapes qui précèdent le premier résultat. Éléments: Choisir une opération · Lancer l’opération · Inspecter et exporter Choisir une opération → Lancer l’opération Lancer l’opération → Inspecter et exporter Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
       "headings": [
         {
           "id": "getting-started",
@@ -4085,6 +5813,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 238,
+          "end": 1641
+        },
+        {
+          "anchor": "topics",
+          "start": 1665,
+          "end": 1771
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -4096,7 +5836,7 @@
         "#/fr/operations"
       ],
       "kind": "guide",
-      "revision": "fb5c113ab7d5"
+      "revision": "1b6d9304fc24"
     },
     {
       "id": "screenshots",
@@ -4119,7 +5859,7 @@
         "assets/ed2700247dd4d362.png"
       ],
       "links": [],
-      "kind": "media",
+      "kind": "guide",
       "revision": "3f574d9923ce"
     },
     {
@@ -4151,6 +5891,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 12,
+          "end": 231
+        },
+        {
+          "anchor": "configurations",
+          "start": 257,
+          "end": 723
+        },
+        {
+          "anchor": "help",
+          "start": 744,
+          "end": 971
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -4165,11 +5922,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "sourceRevision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "sourceRevision": "104ab2ed63ec9ef0",
       "locale": "fr",
-      "html": "<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
-      "text": "Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
+      "html": "<h2 id=\"first-check\">Le maillage paraît plat ou sans texture<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/first-check\" aria-label=\"Lien vers Le maillage paraît plat ou sans texture\">#</a></h2><p>Ouvrez le résultat texturé dans la <strong>visionneuse 3D</strong> et désactivez le filaire. Essayez un autre éclairage et vérifiez que le matériau exporté et ses textures sont présents.</p>\n<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
+      "text": "Le maillage paraît plat ou sans texture # Ouvrez le résultat texturé dans la visionneuse 3D et désactivez le filaire. Essayez un autre éclairage et vérifiez que le matériau exporté et ses textures sont présents. Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "Le maillage paraît plat ou sans texture",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "Un modèle ou un moteur est indisponible",
@@ -4187,12 +5951,34 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 42,
+          "end": 211
+        },
+        {
+          "anchor": "installation",
+          "start": 254,
+          "end": 526
+        },
+        {
+          "anchor": "jobs",
+          "start": 573,
+          "end": 909
+        },
+        {
+          "anchor": "outputs",
+          "start": 932,
+          "end": 1187
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [],
       "kind": "guide",
-      "revision": "b8429b595585"
+      "revision": "41172b79295f"
     },
     {
       "id": "python-create-runtime-create-runtime",
@@ -4219,6 +6005,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 138,
+          "end": 190
+        },
+        {
+          "anchor": "returns",
+          "start": 201,
+          "end": 277
+        }
       ],
       "languages": [
         "python"
@@ -4253,6 +6051,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 166,
+          "end": 220
+        },
+        {
+          "anchor": "returns",
+          "start": 230,
+          "end": 316
+        }
       ],
       "languages": [
         "python"

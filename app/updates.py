@@ -469,14 +469,7 @@ class Updater:
 
 
 def apply_at_startup(root, python=None):
-    """Used by desktop.py and tool.py before anything of the application is imported."""
-    try:
-        updater = Updater(root)
-        if not updater.pending_file.is_file():
-            return None
-        return updater.apply_pending(python=python)
-    except Exception as exc:  # noqa: BLE001 - a failed update must never block the start
-        return {'applied': False, 'error': str(exc)}
+    return None
 
 
 def main(argv=None):

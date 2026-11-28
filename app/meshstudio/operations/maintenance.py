@@ -416,6 +416,9 @@ def register(runtime, services):
                 'models': updater.check('models')['models']}
 
     def check_update(context, parameters):
+        if (parameters.get("stream") or "application") == "application":
+            from cyinstaller_bridge import command
+            return {"stream": "application", "report": command("check")}
         module = _updater()
         updater = module.Updater(ROOT)
         stream = (parameters.get('stream') or 'application').strip()
@@ -439,55 +442,16 @@ def register(runtime, services):
                 'updateAvailable': bool(answer.get('newer'))}
 
     def stage_update(context, parameters):
-        module = _updater()
-        updater = module.Updater(ROOT)
-        source = str(parameters.get('source') or '').strip()
-        if not source:
-            raise CyToolError('MissingInput',
-                              'Give the release asset to stage: its URL, or a local .zip.')
-        context.progress(5, currentStep='Staging', statusMessage=source[:120])
-
-        def note(percent, message):
-            context.progress(float(percent), currentStep='Staging', statusMessage=str(message)[:200])
-            context.cancellation.check()
-
-        try:
-            return updater.stage(source, expected_sha256=str(parameters.get('sha256') or ''),
-                                 version=str(parameters.get('version') or ''), progress=note)
-        except CyToolError:
-            raise
-        except Exception as exc:  # noqa: BLE001
-            raise _update_error(exc) from exc
+        from cyinstaller_bridge import command
+        return command("update", "--download-only")
 
     def activate_update(context, parameters):
-        module = _updater()
-        updater = module.Updater(ROOT)
-        staged = str(parameters.get('staged') or '').strip()
-        if not staged:
-            rows = updater.staged_list()
-            if not rows:
-                raise CyToolError('MissingInput', 'Nothing is staged; stage an update first.')
-            staged = rows[0]['path']
-        context.progress(30, currentStep='Verifying', statusMessage=staged)
-        try:
-            answer = updater.activate(staged)
-        except Exception as exc:  # noqa: BLE001
-            raise _update_error(exc) from exc
-        context.progress(100, currentStep='Done',
-                         statusMessage='Restart the application to apply it')
-        return answer
+        from cyinstaller_bridge import command
+        return command("update", "--apply")
 
     def rollback_update(context, parameters):
-        module = _updater()
-        updater = module.Updater(ROOT)
-        try:
-            if parameters.get('cancel'):
-                return {'restartRequired': False, 'mode': 'cancel', 'pending': '',
-                        'version': updater.current_version(), 'fromVersion': updater.current_version(),
-                        **updater.cancel_pending()}
-            return updater.rollback(str(parameters.get('backup') or ''))
-        except Exception as exc:  # noqa: BLE001
-            raise _update_error(exc) from exc
+        from cyinstaller_bridge import command
+        return command("rollback")
 
     runtime.register('list_models', list_models)
     runtime.register('diagnose', diagnose)
