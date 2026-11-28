@@ -148,6 +148,7 @@
     "installation": {
       "headings": [
         "start",
+        "cyinstaller-releases",
         "models",
         "storage",
         "shared-models"
