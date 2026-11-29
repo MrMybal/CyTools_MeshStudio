@@ -80,7 +80,7 @@ Run remeshing, UV and PBR operations with their actual settings. Baking exposes 
 
 ## Installation
 
-The published application build is **Windows x64**. The portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
+Releases include builds for **Windows x64** and **Linux x64**. Each portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
 
 1. [Download CyTools MeshStudio 0.1.8](https://github.com/MrMybal/CyTools_MeshStudio/releases/download/v0.1.8/CyTools_MeshStudio-0.1.8-win-x64-portable.zip).
 2. Extract the complete ZIP into a writable folder. Keep `app/` and `runtime/` beside the launcher.
@@ -88,7 +88,7 @@ The published application build is **Windows x64**. The portable ZIP includes it
 
 No machine Python is needed just to open the portable application. Source setup and some optional engine installers require additional tools such as Git. Keep the full release folder; the standalone `.exe` or an `app` update ZIP alone is not a complete installation.
 
-Experimental, tested on Windows with NVIDIA hardware. Linux is unvalidated. Not every installed backend has been run end to end: Hi3DGen GPU inference, some LocalMesh+ paths and high-resolution refinement remain unvalidated. WHAM needs separately licensed SMPL files. Model licences and access vary.
+Experimental, tested on Windows with NVIDIA hardware. Linux installation and basic launch were checked on Ubuntu 24.04 under WSL 2. Not every installed backend has been run end to end: Hi3DGen GPU inference, some LocalMesh+ paths and high-resolution refinement remain unvalidated. WHAM needs separately licensed SMPL files. Model licences and access vary.
 
 ### Updates and data
 
@@ -197,8 +197,7 @@ runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_
 ```
 
 Export wanted task files before `cy_finish_task`. Task cleanup preserves original inputs,
-installed models, conversations and persistent project documents. Windows x64 is the
-validated platform for this update; Linux/macOS native builds require target validation.
+installed models, conversations and persistent project documents.
 
 ## Shared models with CyModelHub
 

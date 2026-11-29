@@ -80,7 +80,7 @@ Lancez le remeshing, les UV et le PBR avec leurs réglages réels. Le baking exp
 
 ## Installation
 
-La version applicative publiée est pour **Windows x64**. Le ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
+Les releases proposent des versions **Windows x64** et **Linux x64**. Chaque ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
 
 1. [Téléchargez CyTools MeshStudio 0.1.8](https://github.com/MrMybal/CyTools_MeshStudio/releases/download/v0.1.8/CyTools_MeshStudio-0.1.8-win-x64-portable.zip).
 2. Extrayez le ZIP complet dans un dossier accessible en écriture. Gardez `app/` et `runtime/` à côté du lanceur.
@@ -88,7 +88,7 @@ La version applicative publiée est pour **Windows x64**. Le ZIP portable inclut
 
 Aucun Python système n’est nécessaire pour ouvrir le portable. L’installation depuis les sources et certains moteurs facultatifs nécessitent des outils supplémentaires comme Git. Conservez le dossier complet ; l’exécutable seul ou le ZIP de mise à jour `app` ne constitue pas une installation complète.
 
-Expérimental, testé sous Windows avec du matériel NVIDIA. Linux n’est pas validé. Tous les moteurs installés n’ont pas été exécutés de bout en bout : l’inférence GPU Hi3DGen, certains parcours LocalMesh+ et le raffinement haute résolution restent à valider. WHAM nécessite les fichiers SMPL sous licence distincte. Les licences et accès varient selon le modèle.
+Expérimental, testé sous Windows avec du matériel NVIDIA. L’installation et le démarrage Linux ont été vérifiés sous Ubuntu 24.04 avec WSL 2. Tous les moteurs installés n’ont pas été exécutés de bout en bout : l’inférence GPU Hi3DGen, certains parcours LocalMesh+ et le raffinement haute résolution restent à valider. WHAM nécessite les fichiers SMPL sous licence distincte. Les licences et accès varient selon le modèle.
 
 ### Mises à jour et données
 
@@ -198,8 +198,6 @@ runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées
 originales, modèles installés, conversations et documents de projet persistants.
-Cette mise à jour est validée sur Windows x64 ; les builds natifs Linux/macOS restent
-à vérifier sur leur plateforme.
 
 ## Modèles partagés avec CyModelHub
 
