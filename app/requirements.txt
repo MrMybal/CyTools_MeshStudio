@@ -1,6 +1,6 @@
 # what serves this Tool over MCP.
-cytools-core==0.14.2 ; sys_platform == "win32"
-cytools-core==0.14.2 ; sys_platform != "win32"
+cytools-core==0.15.1 ; sys_platform == "win32"
+cytools-core==0.15.1 ; sys_platform != "win32"
 imgui-bundle==1.92.900
 moderngl==5.12.0
 trimesh>=4.4,<6

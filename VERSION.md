@@ -1,5 +1,9 @@
 # CyTools MeshStudio — version notes
 
+## 0.1.9
+
+MCP Code Mode and on-demand documentation. [GitHub Releases](https://github.com/MrMybal/CyTools_MeshStudio/releases/latest).
+
 ## 0.1.7
 
 Register detected local models with CyModelHub on startup and reuse verified shared paths.
