@@ -1,5 +1,11 @@
 # CyTools MeshStudio — notes de version
 
+## 0.1.10
+
+[Pixal3D, TRELLIS.2, Idol et Material Anything](app/Docs/Research3D.md#français) ajoutent cinq opérations expérimentales. Les poids sont à installer séparément. La génération avec les poids d’origine reste à valider.
+
+Le visualiseur ouvre les gaussiennes 3D d’Idol. Le panneau Installation filtre les prérequis selon l’opération choisie. Les installateurs Windows et Linux et les archives portables sont disponibles dans la [version 0.1.10](https://github.com/MrMybal/CyTools_MeshStudio/releases/tag/v0.1.10).
+
 ## 0.1.9
 
 Code Mode et documentation à la demande via MCP. [GitHub Releases](https://github.com/MrMybal/CyTools_MeshStudio/releases/latest).
@@ -11,7 +17,7 @@ Enregistre les modèles locaux dans CyModelHub au démarrage et réutilise les c
 
 [English](VERSION.md) · [README](README.fr.md)
 
-## Application publiée
+## Historique de la 0.1.6
 
 **0.1.6 · EXPÉRIMENTAL · Windows x64**
 

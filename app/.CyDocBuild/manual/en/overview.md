@@ -6,7 +6,7 @@ section: Guide
 order: 0
 previous:
 next: installation#start
-revision: ac76b325dbd3d27b
+revision: e0c9ec5ed728ee8a
 ---
 
 Reconstruct meshes from images, prepare views, remesh, unwrap UVs, texture, rig and inspect 3D assets. Run one operation or chain compatible operations in a workflow.
@@ -24,6 +24,15 @@ Work through this sequence with a short or disposable example before running a l
 ```
 
 [Read the user guide](doc:guide-lisez-moi).
+
+## Experimental 3D tools {#research-3d}
+
+Open **Tools**, select the operation and choose **Show installation requirements**. The private engines and weights are separate downloads. Some models require access from their provider. Windows inference with the original weights still needs testing. These operations are unverified on Linux.
+
+- Use Pixal3D for one image or 2–64 ordered views with matching Blender camera transforms.
+- Select Microsoft TRELLIS.2 to generate a textured GLB from one image. LocalMesh remains available.
+- Use Idol for a 3D Gaussian PLY. Open it in the viewer to inspect the splats. The file has no triangles.
+- Use Material Anything for a GLB or OBJ with one UV atlas and a prompt. Export the GLB and the separate colour, roughness, metallic and bump maps.
 
 ## Choose a topic {#topics}
 

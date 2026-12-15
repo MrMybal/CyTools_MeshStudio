@@ -1,4 +1,4 @@
-# MeshStudio • Expérimental / Experimental
+# MeshStudio 0.1.10 • Expérimental / Experimental
 
 [Français](#français) · [English](#english) · [Licences et sources / Notices](ThirdPartyNotices.md)
 

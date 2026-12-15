@@ -6,7 +6,7 @@ section: Guide
 order: 0
 previous:
 next: installation#start
-sourceRevision: ac76b325dbd3d27b
+sourceRevision: e0c9ec5ed728ee8a
 ---
 
 Reconstruisez des maillages à partir d’images, préparez des vues, remaillez, dépliez les UV, texturez, riggez et inspectez des objets 3D. Lancez une opération seule ou enchaînez des opérations compatibles dans un workflow.
@@ -24,6 +24,15 @@ Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitemen
 ```
 
 [Lire le guide d’utilisation](doc:guide-lisez-moi).
+
+## Outils 3D expérimentaux {#research-3d}
+
+Dans **Outils**, sélectionnez une opération puis **Voir les prérequis d’installation**. Les moteurs privés et les poids se téléchargent séparément. Certains modèles nécessitent une autorisation du fournisseur. La génération avec les poids d’origine reste à tester sous Windows. Ces opérations n’ont pas été validées sous Linux.
+
+- Pour Pixal3D, fournissez une image ou 2 à 64 vues ordonnées avec les matrices des caméras Blender correspondantes.
+- Choisissez Microsoft TRELLIS.2 pour créer un GLB texturé depuis une image. LocalMesh reste disponible.
+- Avec Idol, ouvrez le PLY dans le visualiseur pour examiner les gaussiennes 3D. Le fichier ne contient aucun triangle.
+- Pour Material Anything, fournissez un GLB ou un OBJ avec un seul atlas UV et une consigne. Exportez le GLB et les cartes de couleur, de rugosité, de métal et de relief.
 
 ## Choisir une rubrique {#topics}
 

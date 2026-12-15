@@ -1,5 +1,11 @@
 # CyTools MeshStudio — version notes
 
+## 0.1.10
+
+[Pixal3D, TRELLIS.2, Idol and Material Anything](app/Docs/Research3D.md#english) add five experimental operations. Install weights separately. Inference with the original weights remains unverified.
+
+The viewer opens Idol 3D Gaussian splats. The Installation panel filters requirements for the selected operation. Windows and Linux installers and portable ZIPs are in [release 0.1.10](https://github.com/MrMybal/CyTools_MeshStudio/releases/tag/v0.1.10).
+
 ## 0.1.9
 
 MCP Code Mode and on-demand documentation. [GitHub Releases](https://github.com/MrMybal/CyTools_MeshStudio/releases/latest).
@@ -11,7 +17,7 @@ Register detected local models with CyModelHub on startup and reuse verified sha
 
 [Français](VERSION.fr.md) · [README](README.md)
 
-## Published application
+## 0.1.6 archive
 
 **0.1.6 · EXPERIMENTAL · Windows x64**
 
