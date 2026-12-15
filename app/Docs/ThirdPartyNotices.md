@@ -22,21 +22,40 @@ acceptance is shown by the Installation tab for the model concerned.
 | hi3dgen | Hi3DGen | https://github.com/Stable-X/Hi3DGen.git | `c29f668ecec4` | MIT (code adapted from TRELLIS; weights MIT) |
 | hi3dgen | StableNormal | https://github.com/hugoycj/StableNormal.git | `1b7203c98838` | Apache-2.0 (code; YOSO weights Apache-2.0) |
 | hi3dgen | dinov2 | https://github.com/facebookresearch/dinov2.git | `7764ea0f912e` | Apache-2.0 (code and weights) |
+| idol | idol-sdk | https://github.com/speridlabs/idol-sdk.git | `568a9621df49` | Apache-2.0 |
+| voxel3d | Pixal3D | https://github.com/TencentARC/Pixal3D.git | `f7cf38429b0b` | MIT and third-party NOTICE |
+| voxel3d | TRELLIS.2 | https://github.com/microsoft/TRELLIS.2.git | `75fbf0183001` | MIT and third-party components |
+| voxel3d | NAF | https://github.com/valeoai/NAF.git | `37f2dfc180f2` | Apache-2.0 |
+| voxel3d | MoGe | https://github.com/microsoft/MoGe.git | `07444410f1e3` | MIT code, CC BY-NC-SA 4.0 weights |
+| materialanything | MaterialAnything | https://github.com/3DTopia/MaterialAnything.git | `be3d6b32a195` | MIT and third-party components |
 
 ## Model weights
 
 | Model | Origin | Licence | Personal acceptance |
 |---|---|---|---|
 | birefnet-hr | https://huggingface.co/ZhengPeng7/BiRefNet_HR | MIT (includes model Python code) | no |
+| clip-vit-large-patch14 | https://huggingface.co/openai/clip-vit-large-patch14 | See OpenAI CLIP model card | no |
+| controlnet-depth | https://huggingface.co/lllyasviel/ControlNet | OpenRAIL | no |
 | controlnet-zp12-normal-gen-v1 | https://huggingface.co/sudo-ai/controlnet-zp12-normal-gen-v1 | CC-BY-NC-4.0 | no |
 | depth-anything-v2-small | https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf | Apache-2.0 | no |
 | dinov2-base | https://huggingface.co/facebook/dinov2-base | Apache-2.0 | no |
 | dinov2-vitl14-reg | https://github.com/facebookresearch/dinov2 | Apache-2.0 | no |
-| dinov3-vitl16 | https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m | Meta DINOv3 License; personal acceptance required on the model page | yes |
+| dinov3-vith16plus | https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m | Meta DINOv3 License | yes |
+| dinov3-vitl16 | https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m | Meta DINOv3 License | yes |
+| flux2-vae | https://huggingface.co/black-forest-labs/FLUX.2-dev | FLUX.2 [dev] Non-Commercial License | yes |
 | hi3dgen-trellis-normal | https://huggingface.co/Stable-X/trellis-normal-v0-1 | MIT | no |
+| idol | https://huggingface.co/speridlabs/idol | Apache-2.0 | no |
 | localmesh-hf-modules | — | Belongs to the models it was generated from | no |
 | localmesh-multivue | https://huggingface.co/Qtn-Cls/LocalMeshEngine | See the engine LICENSE and NOTICE | no |
+| material-estimator | https://huggingface.co/xanderhuang/material_estimator | Apache-2.0 | no |
+| material-refiner | https://huggingface.co/xanderhuang/material_refiner | Apache-2.0 | no |
+| moge-2-vitl | https://huggingface.co/microsoft/moge-2-vitl | CC BY-NC-SA 4.0 | no |
+| naf | https://github.com/valeoai/NAF | Apache-2.0 (code), see upstream terms for weights | no |
 | perspective-fields-paramnet-360cities | https://huggingface.co/spaces/jinlinyi/PerspectiveFields | Adobe Research License (non-commercial) | no |
+| pixal3d | https://huggingface.co/TencentARC/Pixal3D | MIT | no |
+| pixal3d-decoders | https://huggingface.co/TencentARC/Pixal3D | MIT | no |
+| pixal3d-mv | https://huggingface.co/TencentARC/Pixal3D | MIT | no |
+| rmbg2-onnx | https://huggingface.co/briaai/RMBG-2.0 | BRIA RMBG-2.0 terms | yes |
 | sam2.1-hiera-base-plus | https://huggingface.co/facebook/sam2.1-hiera-base-plus | Apache-2.0 | no |
 | sam2.1-hiera-large | https://huggingface.co/facebook/sam2.1-hiera-large | Apache-2.0 | no |
 | spar3d | https://huggingface.co/stabilityai/stable-point-aware-3d | Stability AI Community License | yes |
@@ -45,6 +64,7 @@ acceptance is shown by the Installation tab for the model concerned.
 | trellis-image-large | https://huggingface.co/microsoft/TRELLIS-image-large | MIT | no |
 | trellis2-4b | https://huggingface.co/Qtn-Cls/LocalMeshEngine | MIT (engine packaging); TRELLIS.2 weights under their upstream terms | no |
 | trellis2-4b-reconviagen | https://huggingface.co/microsoft/TRELLIS.2-4B | MIT | no |
+| trellis2-microsoft | https://huggingface.co/microsoft/TRELLIS.2-4B | MIT | no |
 | triposr | https://huggingface.co/stabilityai/TripoSR | MIT (code); weights under the Stability AI Community License | no |
 | triposr-cache | https://huggingface.co/facebook/dino-vitb16 | Apache-2.0 (DINO); U2Net under Apache-2.0 | no |
 | unirig | https://huggingface.co/VAST-AI/UniRig | MIT (code); Articulation-XL weights under their own terms | no |
@@ -71,7 +91,7 @@ the `LICENCES` folder, with their sources in `LICENCES/SOURCES.txt`.
 
 ## SDK and Python packages
 
-The Tool is built on the CyToolsCore SDK 0.10.1 (MIT,
+The Tool is built on the CyToolsCore SDK 0.15.1 (MIT,
 https://github.com/MrMybal/CyToolsCore), installed by `app/requirements.txt` from its
 repository; its full licence text is `LICENCES/CyToolsCore-MIT.txt`, and the notice the
 scaffold writes is kept as `app/LICENSE-CyToolsCore.txt`. The application environment

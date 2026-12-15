@@ -66,19 +66,19 @@ def model_directory(item, plan=None):
     if present(local, contract['files']):
         return local
     # These workers have explicit path overrides and read their weights in place.
-    if Path(item['directory']).name in ('triposr', 'spar3d', 'wham', 'unirig'):
+    if (plan or {}).get('backends') or Path(item['directory']).name in ('triposr', 'spar3d', 'wham', 'unirig'):
         return assets.shared_root(contract) or local
     return local
 
 
-def model_state(item, plan=None):
+def model_state(item, plan=None, directory=None):
     """Installed, partial or missing, decided from the files on disk.
 
     The catalogue records what was found the day it was built, so a model that was never
     installed has nothing to check. Its install plan does list the files it needs, and those
     are what decides the state here: a half-downloaded model must not read as ready.
     """
-    directory = model_directory(item, plan)
+    directory = directory or model_directory(item, plan)
     if not directory.is_dir():
         return 'NotInstalled', [name for name, _ in plan_files(plan or {})]
     missing = []
@@ -110,15 +110,16 @@ def register(runtime, services):
             if family and item['family'].lower() != family:
                 continue
             plan = plans.get(item['id'])
-            state, missing = model_state(item, plan)
+            directory = model_directory(item, plan)
+            state, missing = model_state(item, plan, directory)
             if installed_only and state != 'Installed':
                 continue
             total += item['sizeBytes']
-            directory = model_directory(item, plan)
             manual = [{'target': entry['target'], 'label': entry['label'],
                        'page': entry.get('page', ''), 'note': entry.get('note', ''),
                        'accepts': entry.get('accepts', []),
-                       'present': (directory / entry['target']).is_file()}
+                       'present': (directory / entry['target']).is_file() and
+                                  not any(f.split(' (wrong size)')[0] == entry['target'] for f in missing)}
                       for entry in (plan or {}).get('items', []) if entry['kind'] == 'manual']
             rows.append({'id': item['id'], 'name': item['name'], 'family': item['family'],
                          'engine': item['engine'], 'backends': item['backends'], 'state': state,
@@ -149,6 +150,13 @@ def register(runtime, services):
             state = engine_status.get(backend.engine) or engines.status(backend.engine)
             missing_models = [model for model in backend.models
                               if by_id.get(model, {}).get('state') != 'Installed']
+            if backend.id in ('pixal3d', 'trellis2'):
+                optional = {'rmbg2-onnx', 'moge-2-vitl'}
+                if backend.id == 'pixal3d':
+                    optional.add('pixal3d-mv')
+                    if 'pixal3d-mv' not in missing_models:
+                        optional.add('pixal3d')
+                missing_models = [model for model in missing_models if model not in optional]
             script = backend.worker_script()
             ready = state['installed'] and not missing_models and script.is_file()
             backend_rows.append({
@@ -158,7 +166,8 @@ def register(runtime, services):
                 'models': list(backend.models), 'missingModels': missing_models,
                 'natives': [state['natives'][name] for name in backend.natives
                             if name in state.get('natives', {})],
-                'device': 'CPU' if backend.engine == 'geometry' else 'CUDA',
+                'device': 'CPU' if backend.engine == 'geometry' or
+                          (backend.id == 'idol' and (state.get('report') or {}).get('cpuOnly')) else 'CUDA',
                 'note': backend.note})
             if not script.is_file():
                 warnings.append(f'Backend "{backend.id}" has no worker script yet: {script.name}')
@@ -169,11 +178,16 @@ def register(runtime, services):
             if info['state'] != 'Installed':
                 warnings.append(f'Engine "{name}" is {info["state"].lower()}.')
 
+        from shared_models import assets
+        if assets.unavailable:
+            warnings.insert(0, 'CyModelHub is unavailable. Showing local model availability.')
         report = {'engines': engine_status, 'backends': backend_rows, 'models': catalog_rows,
                   'natives': natives, 'warnings': warnings,
                   'platform': {'os': platform.platform(), 'python': sys.version.split()[0],
                                'machine': platform.machine(), 'cpuCount': os.cpu_count(),
-                               'dataRoot': str(ROOT / 'data'), 'modelsBytes': catalogue()['totalBytes']}}
+                               'dataRoot': str(ROOT / 'data'),
+                               'modelsBytes': sum(row['sizeBytes'] for row in catalog_rows
+                                                  if row['state'] == 'Installed')}}
 
         if parameters.get('deep'):
             for name, info in engine_status.items():
@@ -200,6 +214,10 @@ def register(runtime, services):
         if name not in engines.spec()['engines']:
             raise CyToolError('InvalidParameters', f'Unknown engine "{name}"')
         before = engines.status(name)
+        if (parameters.get('device') == 'cpu' and not parameters.get('sources_only')
+                and engines.spec()['engines'][name].get('torch')
+                and not engines.spec()['engines'][name]['torch'].get('cpu')):
+            raise CyToolError('InvalidParameters', f'{name} requires CUDA.')
         if before['installed'] and not parameters.get('repair') and not parameters.get('sources_only'):
             return {'engine': name, 'state': 'Installed', 'python': before['python'],
                     'torch': before['torch'], 'cuda': before['cuda'], 'seconds': 0.0,
@@ -261,7 +279,7 @@ def register(runtime, services):
         row = next((item for item in catalogue()['models'] if item['id'] == name), None)
         before = model_state(row, plan)[0] if row else 'NotInstalled'
         if before == 'Installed' and not parameters.get('repair'):
-            return {'model': name, 'state': before, 'directory': str(ROOT / plan['directory']),
+            return {'model': name, 'state': before, 'directory': str(model_directory(row, plan)),
                     'missingFiles': [], 'manualFiles': [], 'seconds': 0.0, 'log_file': '',
                     'warnings': ['Already installed; pass repair=true to download it again.']}
 
@@ -303,6 +321,8 @@ def register(runtime, services):
                               f'The installation of model "{name}" failed (code {code}). '
                               f'See {log_path}', recoverable=True,
                               details={'log': str(log_path), 'model': name})
+        from cytools_core.model_assets import refresh
+        refresh(context)
         rows = list_models(context, {})['models']
         after = next((row for row in rows if row['id'] == name), None) or {}
         pending = [entry for entry in after.get('manualFiles', []) if not entry['present']]
@@ -351,7 +371,7 @@ def register(runtime, services):
         target.parent.mkdir(parents=True, exist_ok=True)
         staged = target.with_name(target.name + '.partial')
         context.progress(10, currentStep='Reading', statusMessage=source.name)
-        if zipfile.is_zipfile(source):
+        if 'size' not in entry and zipfile.is_zipfile(source):
             names = entry.get('archiveNames') or [Path(entry['target']).name]
             with zipfile.ZipFile(source) as bundle:
                 candidates = [info for info in bundle.infolist()
@@ -373,7 +393,10 @@ def register(runtime, services):
         sys.path.insert(0, str(APP / 'scripts'))
         try:
             import install_model as installer
-            installer.verify_binary(staged)
+            if 'size' in entry:
+                installer.check_pinned(staged, entry)
+            else:
+                installer.verify_binary(staged)
             staged.replace(target)
             installer.record(directory, target)
         except ValueError as exc:
@@ -383,6 +406,8 @@ def register(runtime, services):
             if str(APP / 'scripts') in sys.path:
                 sys.path.remove(str(APP / 'scripts'))
 
+        from cytools_core.model_assets import refresh
+        refresh(context)
         rows = list_models(context, {})['models']
         after = next((row for row in rows if row['id'] == name), {})
         context.progress(100, currentStep='Done', statusMessage=after.get('state', 'Unknown'))
@@ -463,12 +488,18 @@ def register(runtime, services):
                                                                   'diskBytes': 1024 ** 3})
     runtime.register('activate_update', activate_update)
     runtime.register('rollback_update', rollback_update)
+    def disk_budget(parameters, fallback):
+        plan = install_plans().get(parameters.get('model'), {})
+        return max(fallback, sum(e.get('size', 0) for item in plan.get('items', [])
+                                 for e in item.get('files', [item])
+                                 if not parameters.get('target') or item.get('target') == parameters['target']))
+
     runtime.register('install_model', install_model,
                      estimate=lambda parameters, backend, model: {
-                         'ramBytes': 1 * 1024 ** 3, 'diskBytes': 8 * 1024 ** 3})
+                         'ramBytes': 1 * 1024 ** 3, 'diskBytes': disk_budget(parameters, 8 * 1024 ** 3)})
     runtime.register('import_model_file', import_model_file,
                      estimate=lambda parameters, backend, model: {
-                         'ramBytes': 512 * 1024 ** 2, 'diskBytes': 512 * 1024 ** 2})
+                         'ramBytes': 512 * 1024 ** 2, 'diskBytes': disk_budget(parameters, 512 * 1024 ** 2)})
     registered = {'list_models': list_models, 'diagnose': diagnose,
                   'install_engine': install_engine, 'install_model': install_model,
                   'import_model_file': import_model_file, 'update_status': update_status,

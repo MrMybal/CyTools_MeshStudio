@@ -188,6 +188,7 @@ class WorkerHost:
             parent = psutil.Process(process.pid)
             children = parent.children(recursive=True)
         except psutil.NoSuchProcess:
+            process.wait()
             return
         for child in children:
             try:
@@ -204,6 +205,8 @@ class WorkerHost:
                 item.kill()
             except psutil.NoSuchProcess:
                 pass
+        if alive:
+            psutil.wait_procs(alive)
         try:
             process.wait(timeout=5)
         except subprocess.TimeoutExpired:
@@ -218,6 +221,12 @@ class WorkerHost:
             self.state = 'Stopped'
         if process is not None:
             self._terminate_tree(process)
+            for stream in (process.stdin, process.stdout):
+                if stream:
+                    try:
+                        stream.close()
+                    except (OSError, ValueError):
+                        pass
             if self._stderr_handle:
                 try:
                     self._stderr_handle.write('=== worker killed ===\n')

@@ -165,7 +165,7 @@ def load_scene(path):
 class Viewer:
     def __init__(self,path):
         self.path=str(Path(path).resolve()); self.camera=Camera()
-        self.image=None;self.depth=None;self.frame_matrix=None;self.error='';self.triangles=0;self.frames=0
+        self.image=None;self.depth=None;self.frame_matrix=None;self.error='';self.triangles=0;self.frames=0;self.gaussians=0
         self.size=(900,600);self.wireframe=False;self.grid=True;self.scene=0;self.lighting=0;self.exposure=0.
         self.light_positions=[[3.,4.,4.],[-4.,2.,2.],[1.,3.,-4.]]
         self.light_colors=[[1.,.9,.8],[.65,.8,1.],[1.,1.,1.]]
@@ -202,8 +202,18 @@ class Viewer:
         try:
             import moderngl
             from PIL import Image
-            scene=load_scene(self.path)
-            center=scene.bounds.mean(axis=0);radius=max(float(np.linalg.norm(scene.bounds[1]-scene.bounds[0])/2),1e-12)
+            from gaussian_viewer import read_idol, SplatPreview
+            rows = read_idol(Path(self.path))
+            if rows is not None:
+                self.gaussians = len(rows)
+                bounds = np.array([rows[:, :3].min(axis=0), rows[:, :3].max(axis=0)])
+                nodes = []
+            else:
+                scene = load_scene(self.path)
+                nodes = scene.graph.nodes_geometry
+                bounds = scene.bounds
+            center = bounds.mean(axis=0)
+            radius = max(float(np.linalg.norm(bounds[1] - bounds[0]) / 2), 1e-12)
             ctx=moderngl.create_standalone_context(require=330)
             program=ctx.program(vertex_shader=VERTEX,fragment_shader=FRAGMENT)
             for unit,name in enumerate(('albedo','mr_map','normal_map','emissive_map','ao_map')):program[name].value=unit
@@ -235,7 +245,9 @@ class Viewer:
                         'alpha':{'MASK':1,'BLEND':2}.get(getattr(material,'alphaMode','OPAQUE'),0),
                         'cutoff':float(getattr(material,'alphaCutoff',None) or .5),'ground':int(ground),
                         'center':np.asarray(vertices).mean(axis=0)}
-            for node in scene.graph.nodes_geometry:
+            splats = SplatPreview(ctx, rows, center, radius) if rows is not None else None
+            del rows
+            for node in nodes:
                 if self._stop:return
                 transform,name=scene.graph[node];mesh=scene.geometry[name]
                 if not hasattr(mesh,'faces') or not len(mesh.faces):continue
@@ -257,8 +269,8 @@ class Viewer:
                 material=getattr(mesh.visual,'material',None)
                 if material is not None and hasattr(material,'to_pbr'):material=material.to_pbr()
                 draws.append(prepare(vertices,normal,uv,colors,mesh.faces,material));self.triangles+=len(mesh.faces)
-            if not draws:raise ValueError('No triangle mesh in file')
-            floor_y=float((scene.bounds[0,1]-center[1])/radius)-.002
+            if not draws and not splats:raise ValueError('No triangle mesh in file')
+            floor_y=float((bounds[0,1]-center[1])/radius)-.002
             floor=prepare([[-50,floor_y,-50],[-50,floor_y,50],[50,floor_y,50],[50,floor_y,-50]],
                           [[0,1,0]]*4,[[0,0]]*4,[[.55,.55,.55,1]]*4,[[0,1,2],[0,2,3]],None,True)
             ctx.enable(moderngl.DEPTH_TEST|moderngl.BLEND)
@@ -295,6 +307,8 @@ class Viewer:
                     item['vao'].render(moderngl.TRIANGLES)
                 ctx.wireframe=False
                 if grid:draw(floor)
+                if splats:
+                    splats.draw(matrix, w, h, exposure)
                 ctx.wireframe=wire
                 ordered=sorted(draws,key=lambda d:(d['alpha']==2,-float(np.linalg.norm(d['center']-np.asarray(eye)))))
                 for item in ordered:draw(item)

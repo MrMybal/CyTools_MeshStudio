@@ -19,11 +19,14 @@ class NativeCommunicationTests(unittest.TestCase):
      names={x['name'] for x in catalogue['operations']}
      self.assertIn('cy_submit_job',names)
      self.assertIn('cy_export_job',names)
+     for op in ('image_to_mesh_pixal3d','views_to_mesh_pixal3d','image_to_mesh_trellis2',
+                'image_to_gaussians_idol','texture_mesh_materialanything'):
+      self.assertIn('op_'+op,names)
      job=host.call('sdk',request={'method':'invoke','name':'op_ai_communication_status','arguments':{'parameters':{'includeOperations':True}}})['result']
      result=runtime.wait(actor,job['jobId'])
      self.assertEqual(result['state'],'Completed',result.get('error'))
      status=result['outputs']
-     self.assertEqual(status['native'],{'abi':1,'version':'0.15.1','cymcp':'0.8.0','modelHubClientRevision':'3c69e5fd0b87d1e4640a6147d0120ff8c0d6a32e','cymcpRevision':'721df76c33e49d7d7b05bb55dc388e2b2207184b'})
+     self.assertEqual(status['native'],{'abi':1,'codeMode':True,'insight':True,'version':'0.15.1','cymcp':'0.8.0','modelHubClientRevision':'3c69e5fd0b87d1e4640a6147d0120ff8c0d6a32e','cymcpRevision':'721df76c33e49d7d7b05bb55dc388e2b2207184b'})
      self.assertEqual(status['operations'],runtime.descriptor['operations'])
      self.assertTrue(status['taskFiles']['exportBeforeFinish'])
     self.assertTrue(runtime.get_job(actor,job['jobId'])['artifactsDeleted'])

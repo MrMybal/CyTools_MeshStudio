@@ -1,5 +1,7 @@
 # CyTools_MeshStudio
 
+[Installer et essayer Pixal3D, TRELLIS.2, Idol et Material Anything](app/Docs/Research3D.md#français) • Sources expérimentales, génération avec les poids réels à valider.
+
 [Documentation](https://mrmybal.github.io/CyTools_MeshStudio/#/fr/overview) · [Site web](https://mrmybal.github.io/CyTools_MeshStudio/?lang=fr) · [English](https://mrmybal.github.io/CyTools_MeshStudio/#/en/overview)
 
 Un seul outil pour les maillages : les opérations spécialisées (reconstruction, vues,

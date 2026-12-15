@@ -18,6 +18,8 @@ import sys
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from locales_fr_research import RESEARCH
+
 APP = Path(__file__).resolve().parents[1]
 CATALOG = APP / 'locales' / 'ui.json'
 MANIFEST = APP / 'CyTool.json'
@@ -591,7 +593,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     current = catalogue()
-    translations = {**INTERFACE, **FIELDS, **OPERATIONS, **DESCRIPTIONS, **PARAMETERS, **TITLES, **LOCALMESH_PLUS}
+    translations = {**INTERFACE, **FIELDS, **OPERATIONS, **DESCRIPTIONS, **PARAMETERS, **TITLES, **LOCALMESH_PLUS, **RESEARCH}
     added = 0
     for english, french in translations.items():
         entry = current.get(english)
@@ -601,7 +603,7 @@ def main(argv=None):
         added += 1
 
     if not args.check:
-        CATALOG.write_text(json.dumps(current, indent=1, ensure_ascii=False, sort_keys=True) + '\n',
+        CATALOG.write_text(json.dumps(current, indent=2, ensure_ascii=False) + '\n',
                            encoding='utf-8')
 
     wanted = collect()

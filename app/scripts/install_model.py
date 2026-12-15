@@ -92,7 +92,7 @@ def gdrive(file_id, destination):
 USER_AGENT = 'CyTools_MeshStudio model installer'
 
 
-def http_download(url, destination, size=None, expected_sha256=None, label=''):
+def http_download(url, destination, size=None, expected_sha256=None, label='', git_blob=None):
     """Resumable HTTPS download into ``destination``, checked before it is put in place.
 
     A ``.partial`` file is continued with a Range request; the size and, when the publisher
@@ -143,8 +143,27 @@ def http_download(url, destination, size=None, expected_sha256=None, label=''):
         partial.unlink()
         raise ValueError(f'{destination.name}: SHA-256 {digest[:16]}… does not match the '
                          f'published {expected_sha256[:16]}…; the file was discarded.')
+    if git_blob:
+        try:
+            check_pinned(partial, {'gitBlob': git_blob})
+        except ValueError:
+            partial.unlink()
+            raise
     partial.replace(destination)
     return destination
+
+
+def check_pinned(path, entry):
+    """HF stores small configs as Git blobs and large checkpoints in LFS."""
+    size = path.stat().st_size
+    if entry.get('size') and size != entry['size']:
+        raise ValueError(f'Unexpected file size for {path.name}')
+    if entry.get('sha256') and sha256(path) != entry['sha256']:
+        raise ValueError(f'SHA-256 mismatch for {path.name}')
+    if entry.get('gitBlob'):
+        digest = hashlib.sha1(f'blob {size}\0'.encode() + path.read_bytes()).hexdigest()
+        if digest != entry['gitBlob']:
+            raise ValueError(f'Unexpected Git blob for {path.name}')
 
 
 def huggingface(item, directory):
@@ -153,13 +172,17 @@ def huggingface(item, directory):
     for entry in item['files']:
         target = directory / item.get('target', '.') / entry['path']
         if target.is_file() and (not entry.get('size') or target.stat().st_size == entry['size']):
-            if not entry.get('sha256') or sha256(target) == entry['sha256']:
+            try:
+                check_pinned(target, entry)
+            except ValueError:
+                pass
+            else:
                 written.append(target)
                 continue
         url = (f'https://huggingface.co/{item["repo"]}/resolve/{item["revision"]}/'
                f'{entry["path"]}')
         http_download(url, target, size=entry.get('size'), expected_sha256=entry.get('sha256'),
-                      label=entry['path'])
+                      label=entry['path'], git_blob=entry.get('gitBlob'))
         written.append(target)
     return written
 
@@ -229,7 +252,7 @@ def install(model, repair=False, include_optional=True):
 
     for index, item in enumerate(automatic, 1):
         head = f'[{index}/{len(automatic)}] {item["label"]}'
-        if not repair and present(directory, item):
+        if not repair and 'backends' not in plan and present(directory, item):
             say(f'{head}: already present, kept.')
             continue
         say(f'{head}: downloading (resumable)...')

@@ -19,10 +19,12 @@ from cytools_core import Runtime, load_manifest  # noqa: E402
 from cytools_core.transports.cli import run_cli  # noqa: E402
 
 from meshstudio import paths  # noqa: E402
+from meshstudio.operations import research  # noqa: E402
 from meshstudio.operations import ai, common, construct, geometry, maintenance, quality, workflows  # noqa: E402
 
 # Operation -> the input fields the SDK imports automatically for an AI session.
 INPUT_FIELDS = {
+    **research.INPUT_FIELDS,
     'remesh_auto': ['input_file'],
     'remesh_field': ['input'],
     'uv_unwrap': ['input'],
@@ -65,6 +67,7 @@ def create_runtime(data_dir, **options):
     handlers = {}
     handlers.update(geometry.register(runtime, services))
     handlers.update(ai.register(runtime, services))
+    handlers.update(research.register(runtime, services))
     handlers.update(construct.register(runtime, services))
     handlers.update(quality.register(runtime, services))
     handlers.update(maintenance.register(runtime, services))

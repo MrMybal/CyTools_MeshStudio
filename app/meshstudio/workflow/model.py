@@ -80,6 +80,11 @@ INPUT_FIELD = {
     'texture_mesh': 'mesh_file',
     'refine_mesh': 'mesh_file',
     'image_to_mesh_hi3dgen': 'image',
+    'image_to_mesh_pixal3d': 'image',
+    'views_to_mesh_pixal3d': 'images',
+    'image_to_mesh_trellis2': 'image',
+    'image_to_gaussians_idol': 'image',
+    'texture_mesh_materialanything': 'mesh_file',
 }
 #: Input fields that take a list of paths rather than one.
 LIST_FIELDS = frozenset({'images', 'generated_views', 'candidates'})

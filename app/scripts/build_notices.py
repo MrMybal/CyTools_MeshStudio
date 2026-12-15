@@ -102,6 +102,9 @@ def main():
               '`app/cyui.py` is an unmodified copy of its Python port, recorded with its SHA-256 in',
               '`app/cyui-source.json`; its licence text is `LICENCES/CyUI-MIT.txt`.', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8')
+    if OPTIONS.exists():
+        records.extend(record for record in json.loads(OPTIONS.read_text('utf-8'))
+                       if record.get('kind') == 'Library')
     OPTIONS.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'{OUT}: {sum(1 for line in lines if line.startswith("| ") and not line.startswith("| Engine") and not line.startswith("| Model"))} rows')
 

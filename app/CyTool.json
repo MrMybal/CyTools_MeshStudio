@@ -13,7 +13,7 @@
   "licenseUrl": "https://github.com/MrMybal/CyTools_MeshStudio/blob/main/LICENSE",
   "executable": "runtime/python/Scripts/python.exe app/tool.py",
   "standaloneExecutable": "CyTools_MeshStudio.exe",
-  "distributionStatus": "Standalone Windows delivery: launcher, ImGui interface, CLI and MCP run. Eight engines built and eighteen of the twenty backends executed here; WHAM waits for the SMPL body model, which is accepted in person. Updates are implemented and tested on a fixture release, never against a published one. The validation report is kept with the installation (data/reports/VALIDATION.md).",
+  "distributionStatus": "Standalone Windows delivery: launcher, ImGui interface, CLI and MCP run. The Pixal3D, Microsoft TRELLIS.2, Idol and Material Anything integrations are experimental and await real inference validation; WHAM waits for the SMPL body model, which is accepted in person. Updates are implemented and tested on a fixture release, never against a published one. The validation report is kept with the installation (data/reports/VALIDATION.md).",
   "categories": [
     "3d",
     "mesh",
@@ -227,12 +227,12 @@
         {
           "id": "trellis-image-large",
           "name": "TRELLIS-image-large (sparse decoder)",
-          "version": "unknown",
+          "version": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
           "source": "https://huggingface.co/microsoft/TRELLIS-image-large",
           "license": "MIT",
           "location": "Local",
           "runsLocally": true,
-          "installed": true,
+          "installed": false,
           "installedSize": 147592217,
           "computeBackends": [
             "CUDA"
@@ -271,11 +271,11 @@
           "name": "DINOv3 ViT-L/16",
           "version": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
           "source": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
-          "license": "Meta DINOv3 License; personal acceptance required on the model page",
+          "license": "Meta DINOv3 License",
           "location": "Local",
           "runsLocally": true,
-          "installed": true,
-          "installedSize": 1212583901,
+          "installed": false,
+          "installedSize": 1212561138,
           "computeBackends": [
             "CUDA"
           ]
@@ -290,6 +290,305 @@
           "runsLocally": true,
           "installed": true,
           "installedSize": 444583238,
+          "computeBackends": [
+            "CUDA"
+          ]
+        }
+      ],
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1
+    },
+    {
+      "id": "pixal3d",
+      "name": "TencentARC Pixal3D",
+      "version": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "models": [
+        {
+          "id": "pixal3d",
+          "name": "Pixal3D",
+          "version": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+          "source": "https://huggingface.co/TencentARC/Pixal3D",
+          "license": "MIT",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 22000317512,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "pixal3d-mv",
+          "name": "Pixal3D MV",
+          "version": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+          "source": "https://huggingface.co/TencentARC/Pixal3D",
+          "license": "MIT",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 22000319480,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "pixal3d-decoders",
+          "name": "Pixal3D decoders",
+          "version": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+          "source": "https://huggingface.co/TencentARC/Pixal3D",
+          "license": "MIT",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 2044542906,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "naf",
+          "name": "NAF",
+          "version": "model",
+          "source": "https://github.com/valeoai/NAF",
+          "license": "Apache-2.0 (code), see upstream terms for weights",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 2664431,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "dinov3-vitl16",
+          "name": "DINOv3 ViT-L/16",
+          "version": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+          "source": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+          "license": "Meta DINOv3 License",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 1212561138,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "moge-2-vitl",
+          "name": "MoGe-2 ViT-L",
+          "version": "5d29d9b5bfe84bf9bb6426e0222894818865d5a8",
+          "source": "https://huggingface.co/microsoft/moge-2-vitl",
+          "license": "CC BY-NC-SA 4.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 1305030700,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "rmbg2-onnx",
+          "name": "RMBG-2.0 ONNX",
+          "version": "6a88d6a65119856a743be87ec1e6bee6f08e1f93",
+          "source": "https://huggingface.co/briaai/RMBG-2.0",
+          "license": "BRIA RMBG-2.0 terms",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 1024331469,
+          "computeBackends": [
+            "CUDA"
+          ]
+        }
+      ],
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1
+    },
+    {
+      "id": "trellis2",
+      "name": "Microsoft TRELLIS.2",
+      "version": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+      "models": [
+        {
+          "id": "trellis2-microsoft",
+          "name": "TRELLIS.2-4B (Microsoft)",
+          "version": "af44b45f2e35a493886929c6d786e563ec68364d",
+          "source": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+          "license": "MIT",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 14819878398,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "trellis-image-large",
+          "name": "TRELLIS-image-large (sparse decoder)",
+          "version": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+          "source": "https://huggingface.co/microsoft/TRELLIS-image-large",
+          "license": "MIT",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 147592217,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "dinov3-vitl16",
+          "name": "DINOv3 ViT-L/16",
+          "version": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+          "source": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+          "license": "Meta DINOv3 License",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 1212561138,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "rmbg2-onnx",
+          "name": "RMBG-2.0 ONNX",
+          "version": "6a88d6a65119856a743be87ec1e6bee6f08e1f93",
+          "source": "https://huggingface.co/briaai/RMBG-2.0",
+          "license": "BRIA RMBG-2.0 terms",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 1024331469,
+          "computeBackends": [
+            "CUDA"
+          ]
+        }
+      ],
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1
+    },
+    {
+      "id": "idol",
+      "name": "Idol SDK",
+      "version": "568a9621df49ef470eff92a4d971ed350fdc8d83",
+      "models": [
+        {
+          "id": "idol",
+          "name": "Idol",
+          "version": "2731c2291fc65a797c5cb627a5e5526fc1490902",
+          "source": "https://huggingface.co/speridlabs/idol",
+          "license": "Apache-2.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 3078981231,
+          "computeBackends": [
+            "CPU",
+            "CUDA"
+          ]
+        },
+        {
+          "id": "dinov3-vith16plus",
+          "name": "DINOv3 ViT-H+/16",
+          "version": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
+          "source": "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m",
+          "license": "Meta DINOv3 License",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 3362433544,
+          "computeBackends": [
+            "CPU",
+            "CUDA"
+          ]
+        },
+        {
+          "id": "flux2-vae",
+          "name": "FLUX.2-dev VAE",
+          "version": "e8af80c9dd820ab07ee4171d024f03e5c4b3024b",
+          "source": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
+          "license": "FLUX.2 [dev] Non-Commercial License",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 336214326,
+          "computeBackends": [
+            "CPU",
+            "CUDA"
+          ]
+        }
+      ],
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1
+    },
+    {
+      "id": "materialanything",
+      "name": "Material Anything",
+      "version": "be3d6b32a195f968540abc2ee106dc02d4b07479",
+      "models": [
+        {
+          "id": "material-estimator",
+          "name": "material_estimator",
+          "version": "dcd4e4c213363f351f642c0e3551771bc03d1c4c",
+          "source": "https://huggingface.co/xanderhuang/material_estimator",
+          "license": "Apache-2.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 4577383606,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "material-refiner",
+          "name": "material_refiner",
+          "version": "489b7c4a2937392af2efb74931194af7f0040b06",
+          "source": "https://huggingface.co/xanderhuang/material_refiner",
+          "license": "Apache-2.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 4577348696,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "controlnet-depth",
+          "name": "ControlNet Depth SD 1.5",
+          "version": "e78a8c4a5052a238198043ee5c0cb44e22abb9f7",
+          "source": "https://huggingface.co/lllyasviel/ControlNet",
+          "license": "OpenRAIL",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 5710753329,
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "id": "clip-vit-large-patch14",
+          "name": "CLIP ViT-L/14",
+          "version": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+          "source": "https://huggingface.co/openai/clip-vit-large-patch14",
+          "license": "See OpenAI CLIP model card",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "installedSize": 1714256158,
           "computeBackends": [
             "CUDA"
           ]
@@ -7345,6 +7644,1423 @@
       "x-cy-tags": []
     },
     {
+      "id": "image_to_mesh_pixal3d",
+      "name": "Image to mesh (Pixal3D)",
+      "description": "Experimental. Reconstruct a textured object from one image. Use a cut-out or install RMBG-2.0.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "Local image, imported automatically for the job.",
+            "x-cy-kind": "Image",
+            "maxLength": 1024,
+            "minLength": 1
+          },
+          "resolution": {
+            "type": "integer",
+            "description": "Cascade resolution.",
+            "default": 1024,
+            "x-cy-kind": "Integer",
+            "enum": [
+              1024,
+              1536
+            ]
+          },
+          "low_vram": {
+            "type": "boolean",
+            "description": "Load models on demand to reduce GPU memory use.",
+            "default": true,
+            "x-cy-kind": "Boolean"
+          },
+          "max_num_tokens": {
+            "type": "integer",
+            "description": "Maximum number of latent tokens.",
+            "default": 49152,
+            "x-cy-kind": "Integer",
+            "minimum": 1024,
+            "maximum": 131072,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 7.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.7,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 5.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 7.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "manual_fov": {
+            "type": "number",
+            "description": "Horizontal field of view in radians. Zero uses MoGe-2.",
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 3.13
+          },
+          "mesh_scale": {
+            "type": "number",
+            "description": "Scale for camera estimation.",
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "extend_pixel": {
+            "type": "integer",
+            "description": "Additional camera framing in pixels.",
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "minimum": 0,
+            "maximum": 4096,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "image_resolution": {
+            "type": "integer",
+            "description": "Reference width for camera estimation.",
+            "default": 512,
+            "x-cy-kind": "Integer",
+            "minimum": 64,
+            "maximum": 8192,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed (-1 draws one).",
+            "default": 42,
+            "x-cy-kind": "Seed",
+            "minimum": -1,
+            "maximum": 2147483647
+          },
+          "gpu": {
+            "type": "integer",
+            "description": "GPU index.",
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "minimum": 0,
+            "maximum": 7,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Textured mesh in GLB format.",
+            "x-cy-kind": "File",
+            "maxLength": 1024
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "device": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "seed",
+          "device"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 34359738368,
+        "vramBytes": {
+          "auto": 17179869184
+        },
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "pixal3d"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "x-cy-category": "Reconstruction",
+      "x-cy-tags": [],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unsupported",
+          "computeBackends": [
+            "CPU"
+          ]
+        }
+      ],
+      "x-cy-validation": {
+        "Windows-x64": "Experimental",
+        "Linux-x64": "Unknown",
+        "macOS": "Unsupported",
+        "inferenceTested": false
+      },
+      "exclusiveGroups": [
+        "meshstudio.inference"
+      ]
+    },
+    {
+      "id": "views_to_mesh_pixal3d",
+      "name": "Calibrated views to mesh (Pixal3D)",
+      "description": "Experimental. Select images in camera order and provide transforms.json. File names inside the JSON are ignored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "description": "Ordered local images, imported automatically.",
+            "items": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "maxItems": 64,
+            "x-cy-kind": "Files",
+            "minItems": 2
+          },
+          "transforms": {
+            "type": "string",
+            "description": "Local transforms.json in Blender camera convention.",
+            "x-cy-kind": "File",
+            "maxLength": 1024,
+            "minLength": 1
+          },
+          "num_views": {
+            "type": "integer",
+            "description": "Use the first N views. Zero uses every supplied view.",
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "resolution": {
+            "type": "integer",
+            "description": "Cascade resolution.",
+            "default": 1024,
+            "x-cy-kind": "Integer",
+            "enum": [
+              1024,
+              1536
+            ]
+          },
+          "low_vram": {
+            "type": "boolean",
+            "description": "Load models on demand to reduce GPU memory use.",
+            "default": true,
+            "x-cy-kind": "Boolean"
+          },
+          "max_num_tokens": {
+            "type": "integer",
+            "description": "Maximum number of latent tokens.",
+            "default": 49152,
+            "x-cy-kind": "Integer",
+            "minimum": 1024,
+            "maximum": 131072,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 7.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.7,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 5.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 7.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed (-1 draws one).",
+            "default": 42,
+            "x-cy-kind": "Seed",
+            "minimum": -1,
+            "maximum": 2147483647
+          },
+          "gpu": {
+            "type": "integer",
+            "description": "GPU index.",
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "minimum": 0,
+            "maximum": 7,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "images",
+          "transforms"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Textured mesh in GLB format.",
+            "x-cy-kind": "File",
+            "maxLength": 1024
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "device": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "seed",
+          "device"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 34359738368,
+        "vramBytes": {
+          "auto": 21474836480
+        },
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "pixal3d"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "x-cy-category": "Reconstruction",
+      "x-cy-tags": [],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unsupported",
+          "computeBackends": [
+            "CPU"
+          ]
+        }
+      ],
+      "x-cy-validation": {
+        "Windows-x64": "Experimental",
+        "Linux-x64": "Unknown",
+        "macOS": "Unsupported",
+        "inferenceTested": false
+      },
+      "exclusiveGroups": [
+        "meshstudio.inference"
+      ]
+    },
+    {
+      "id": "image_to_mesh_trellis2",
+      "name": "Image to mesh (Microsoft TRELLIS.2)",
+      "description": "Experimental. Run the original Microsoft pipeline. Use a cut-out or install RMBG-2.0.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "Local image, imported automatically for the job.",
+            "x-cy-kind": "Image",
+            "maxLength": 1024,
+            "minLength": 1
+          },
+          "pipeline_type": {
+            "type": "string",
+            "description": "Sampling grid and cascade mode.",
+            "enum": [
+              "512",
+              "1024",
+              "1024_cascade",
+              "1536_cascade"
+            ],
+            "x-cy-kind": "Enum",
+            "default": "1024_cascade"
+          },
+          "texture_size": {
+            "type": "integer",
+            "description": "Texture width in pixels.",
+            "default": 2048,
+            "x-cy-kind": "Integer",
+            "enum": [
+              1024,
+              2048,
+              4096,
+              8192
+            ]
+          },
+          "target_faces": {
+            "type": "integer",
+            "description": "Target triangle count after simplification.",
+            "default": 1000000,
+            "x-cy-kind": "Integer",
+            "minimum": 1000,
+            "maximum": 5000000
+          },
+          "remesh": {
+            "type": "boolean",
+            "description": "Remesh before baking the textures.",
+            "default": true,
+            "x-cy-kind": "Boolean"
+          },
+          "low_vram": {
+            "type": "boolean",
+            "description": "Load models on demand to reduce GPU memory use.",
+            "default": true,
+            "x-cy-kind": "Boolean"
+          },
+          "max_num_tokens": {
+            "type": "integer",
+            "description": "Maximum number of latent tokens.",
+            "default": 49152,
+            "x-cy-kind": "Integer",
+            "minimum": 1024,
+            "maximum": 131072,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 7.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.7,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "ss_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 5.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 7.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.5,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "shape_slat_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_sampling_steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 12,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_guidance_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 30,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_guidance_rescale": {
+            "type": "number",
+            "description": "Guidance rescaling factor.",
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "minimum": 0,
+            "maximum": 1,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "tex_slat_rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed (-1 draws one).",
+            "default": 42,
+            "x-cy-kind": "Seed",
+            "minimum": -1,
+            "maximum": 2147483647
+          },
+          "gpu": {
+            "type": "integer",
+            "description": "GPU index.",
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "minimum": 0,
+            "maximum": 7,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Textured mesh in GLB format.",
+            "x-cy-kind": "File",
+            "maxLength": 1024
+          },
+          "grid_resolution": {
+            "type": "integer"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "device": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "grid_resolution",
+          "seed",
+          "device"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 25769803776,
+        "vramBytes": {
+          "auto": 25769803776
+        },
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "trellis2"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "x-cy-category": "Reconstruction",
+      "x-cy-tags": [],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unsupported",
+          "computeBackends": [
+            "CPU"
+          ]
+        }
+      ],
+      "x-cy-validation": {
+        "Windows-x64": "Experimental",
+        "Linux-x64": "Unknown",
+        "macOS": "Unsupported",
+        "inferenceTested": false
+      },
+      "exclusiveGroups": [
+        "meshstudio.inference"
+      ]
+    },
+    {
+      "id": "image_to_gaussians_idol",
+      "name": "Image to Gaussians (Idol)",
+      "description": "Experimental. Export a 3D Gaussian PLY with camera parameters. Inspect the splats in the 3D viewer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "Local image, imported automatically for the job.",
+            "x-cy-kind": "Image",
+            "maxLength": 1024,
+            "minLength": 1
+          },
+          "device": {
+            "type": "string",
+            "description": "Sampling device.",
+            "enum": [
+              "cuda",
+              "cpu"
+            ],
+            "x-cy-kind": "Enum",
+            "default": "cuda"
+          },
+          "mode": {
+            "type": "string",
+            "description": "Choose real for photos or synthetic for renders.",
+            "enum": [
+              "real",
+              "synthetic"
+            ],
+            "x-cy-kind": "Enum",
+            "default": "real"
+          },
+          "crop_margin": {
+            "type": "number",
+            "description": "Crop multiplier. Zero follows the selected mode.",
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 5.0
+          },
+          "steps": {
+            "type": "integer",
+            "description": "Number of sampling steps for this stage.",
+            "default": 50,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 250
+          },
+          "num_gaussians": {
+            "type": "integer",
+            "description": "Gaussian count, a multiple of 32.",
+            "default": 262144,
+            "x-cy-kind": "Integer",
+            "minimum": 32768,
+            "maximum": 1048576
+          },
+          "cfg_strength": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 30.0
+          },
+          "rescale_t": {
+            "type": "number",
+            "description": "Time shift towards high noise.",
+            "default": 3.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.01,
+            "maximum": 20.0
+          },
+          "dinov3_dtype": {
+            "type": "string",
+            "description": "DINOv3 precision.",
+            "enum": [
+              "bf16",
+              "fp32"
+            ],
+            "x-cy-kind": "Enum",
+            "default": "bf16",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "optimize": {
+            "type": "boolean",
+            "description": "Use torch.compile for CUDA sampling.",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed (-1 draws one).",
+            "default": 42,
+            "x-cy-kind": "Seed",
+            "minimum": -1,
+            "maximum": 2147483647
+          },
+          "gpu": {
+            "type": "integer",
+            "description": "GPU index.",
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "minimum": 0,
+            "maximum": 7,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Gaussian splats in binary PLY format.",
+            "x-cy-kind": "File",
+            "maxLength": 1024
+          },
+          "camera_file": {
+            "type": "string",
+            "description": "Estimated camera parameters in JSON.",
+            "x-cy-kind": "File",
+            "maxLength": 1024
+          },
+          "prepared_file": {
+            "type": "string",
+            "description": "Cropped image.",
+            "x-cy-kind": "Image",
+            "maxLength": 1024
+          },
+          "gaussians": {
+            "type": "integer"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "device": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "camera_file",
+          "prepared_file",
+          "gaussians",
+          "seed",
+          "device"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 12884901888,
+        "vramBytes": {
+          "auto": 10737418240
+        },
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "idol"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "x-cy-category": "Reconstruction",
+      "x-cy-tags": [],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CPU",
+            "CUDA"
+          ]
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown",
+          "computeBackends": [
+            "CPU",
+            "CUDA"
+          ]
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unsupported",
+          "computeBackends": [
+            "CPU"
+          ]
+        }
+      ],
+      "x-cy-validation": {
+        "Windows-x64": "Experimental",
+        "Linux-x64": "Unknown",
+        "macOS": "Unsupported",
+        "inferenceTested": false
+      },
+      "exclusiveGroups": [
+        "meshstudio.inference"
+      ]
+    },
+    {
+      "id": "texture_mesh_materialanything",
+      "name": "Generate PBR materials (Material Anything)",
+      "description": "Experimental. Predict albedo, roughness, metallic and bump maps from a mesh with UVs and a prompt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mesh_file": {
+            "type": "string",
+            "description": "Local single mesh with UVs in GLB or OBJ format. Imported automatically.",
+            "x-cy-kind": "File",
+            "maxLength": 1024,
+            "minLength": 1
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Describe the object and its materials.",
+            "x-cy-kind": "MultilineString",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "texture": {
+            "type": "string",
+            "description": "Optional input colour texture. Otherwise use the GLB texture or white.",
+            "x-cy-kind": "Image",
+            "maxLength": 1024
+          },
+          "ddim_steps": {
+            "type": "integer",
+            "description": "DDIM sampling steps.",
+            "default": 50,
+            "x-cy-kind": "Integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "guidance_scale": {
+            "type": "number",
+            "description": "Classifier-free guidance strength.",
+            "default": 10.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 30.0
+          },
+          "a_prompt": {
+            "type": "string",
+            "description": "Additional positive prompt.",
+            "x-cy-kind": "String",
+            "default": "best quality, high quality, extremely detailed, good geometry",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "n_prompt": {
+            "type": "string",
+            "description": "Negative prompt.",
+            "x-cy-kind": "String",
+            "default": "deformed, extra digit, fewer digits, cropped, worst quality, low quality, smoke",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "add_view_to_prompt": {
+            "type": "boolean",
+            "description": "Describe the current view in the prompt.",
+            "default": true,
+            "x-cy-kind": "Boolean"
+          },
+          "new_strength": {
+            "type": "number",
+            "description": "Initial generation strength.",
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "update_strength": {
+            "type": "number",
+            "description": "Strength for overlapping regions.",
+            "default": 0.5,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "view_threshold": {
+            "type": "number",
+            "description": "Visibility threshold.",
+            "default": 0.1,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "blend": {
+            "type": "number",
+            "description": "Texture blending factor.",
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "eta": {
+            "type": "number",
+            "description": "DDIM noise parameter.",
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "dist": {
+            "type": "number",
+            "description": "Camera distance.",
+            "default": 1.2,
+            "x-cy-kind": "Float",
+            "minimum": 0.1,
+            "maximum": 10.0,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "smooth_mask": {
+            "type": "boolean",
+            "description": "Smooth the projection mask.",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "no_update": {
+            "type": "boolean",
+            "description": "Skip updates to previously projected regions.",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "no_repaint": {
+            "type": "boolean",
+            "description": "Disable repaint after the first view.",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed (-1 draws one).",
+            "default": 42,
+            "x-cy-kind": "Seed",
+            "minimum": -1,
+            "maximum": 2147483647
+          },
+          "gpu": {
+            "type": "integer",
+            "description": "GPU index.",
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "minimum": 0,
+            "maximum": 7,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "mesh_file",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Textured mesh in GLB format.",
+            "x-cy-kind": "File",
+            "maxLength": 1024
+          },
+          "base_color_file": {
+            "type": "string",
+            "description": "base_color PNG",
+            "x-cy-kind": "Image",
+            "maxLength": 1024
+          },
+          "roughness_file": {
+            "type": "string",
+            "description": "roughness PNG",
+            "x-cy-kind": "Image",
+            "maxLength": 1024
+          },
+          "metallic_file": {
+            "type": "string",
+            "description": "metallic PNG",
+            "x-cy-kind": "Image",
+            "maxLength": 1024
+          },
+          "bump_file": {
+            "type": "string",
+            "description": "bump PNG",
+            "x-cy-kind": "Image",
+            "maxLength": 1024
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "device": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "base_color_file",
+          "roughness_file",
+          "metallic_file",
+          "bump_file",
+          "seed",
+          "device"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 21474836480,
+        "vramBytes": {
+          "auto": 17179869184
+        },
+        "diskBytes": 5368709120
+      },
+      "supportedBackends": [
+        "materialanything"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "x-cy-category": "Texturing",
+      "x-cy-tags": [],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown",
+          "computeBackends": [
+            "CUDA"
+          ]
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unsupported",
+          "computeBackends": [
+            "CPU"
+          ]
+        }
+      ],
+      "x-cy-validation": {
+        "Windows-x64": "Experimental",
+        "Linux-x64": "Unknown",
+        "macOS": "Unsupported",
+        "inferenceTested": false
+      },
+      "exclusiveGroups": [
+        "meshstudio.inference"
+      ]
+    },
+    {
       "id": "image_to_mesh_hi3dgen",
       "name": "Image to mesh (Hi3DGen)",
       "description": "Hi3DGen (Stable-X): the picture becomes a sharp normal map (StableNormal YOSO), and a TRELLIS v1 retrained on normal maps turns that normal map into a mesh. Geometry only, on a 256 grid, in the same frame as the LocalMesh output: texture it with \"Texture a mesh for its own topology\", or regenerate its detail on the 1536 grid first with \"Refine a mesh\". A picture without transparency is cut out first with the shared front end.",
@@ -8453,10 +10169,13 @@
               "torch-cu124",
               "trellis",
               "diffusion",
+              "wham",
               "wonder3d",
               "syncdreamer",
-              "wham",
-              "hi3dgen"
+              "hi3dgen",
+              "idol",
+              "voxel3d",
+              "materialanything"
             ],
             "x-cy-kind": "Enum"
           },
@@ -8655,7 +10374,7 @@
           },
           "file": {
             "type": "string",
-            "description": "The file downloaded from the official page (.pkl, or the .zip holding it).",
+            "description": "File downloaded from the official model page.",
             "x-cy-kind": "String"
           },
           "target": {

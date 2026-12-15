@@ -194,8 +194,11 @@ class MeshPanel:
             viewer.camera.roll((down(roll)-down('e'))*dt)
             if ui.is_key_pressed(keys.f):viewer.camera.reset()
         viewer.request()
-        cyui.text_dim(tr('Triangles: ')+str(viewer.triangles));ui.same_line()
-        cyui.text_faint(tr('PBR preview. Mesh files are unchanged.'))
+        if viewer.gaussians:
+            cyui.text_dim(tr('Gaussian splats') + f'  {viewer.gaussians:,}')
+        else:
+            cyui.text_dim(tr('Triangles: ')+str(viewer.triangles));ui.same_line()
+            cyui.text_faint(tr('PBR preview. Mesh files are unchanged.'))
         if self.test:self.loaded_test_frames+=1
 
     def check_test(self,runner):
@@ -205,7 +208,7 @@ class MeshPanel:
         if time.monotonic()-self.test_started>45:raise RuntimeError('Mesh viewport test timed out')
         if self.loaded_test_frames>=8:
             report=self.root/'data/reports/mesh-viewer-test.json';report.parent.mkdir(parents=True,exist_ok=True)
-            report.write_text(json.dumps({'file':self.path,'triangles':self.renderer.triangles,'frames':self.renderer.frames,'viewportFrames':self.loaded_test_frames}),'utf-8')
+            report.write_text(json.dumps({'file':self.path,'triangles':self.renderer.triangles,'gaussians':self.renderer.gaussians,'frames':self.renderer.frames,'viewportFrames':self.loaded_test_frames}),'utf-8')
             runner.app_shall_exit=True
 
     def close(self):

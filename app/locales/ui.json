@@ -11390,5 +11390,489 @@
   "Save engine settings (restart required)": {
     "en": "Save engine settings (restart required)",
     "fr": "Enregistrer les réglages du moteur (redémarrage requis)"
+  },
+  "A prompt": {
+    "en": "A prompt",
+    "fr": "Consigne positive"
+  },
+  "Add view to prompt": {
+    "en": "Add view to prompt",
+    "fr": "Ajouter la vue à la consigne"
+  },
+  "Additional camera framing in pixels.": {
+    "en": "Additional camera framing in pixels.",
+    "fr": "Marge de cadrage supplémentaire en pixels."
+  },
+  "Additional positive prompt.": {
+    "en": "Additional positive prompt.",
+    "fr": "Consigne positive supplémentaire."
+  },
+  "Amber night": {
+    "en": "Amber night",
+    "fr": "Nuit ambrée"
+  },
+  "Blend": {
+    "en": "Blend",
+    "fr": "Mélange"
+  },
+  "Calibrated views to mesh (Pixal3D)": {
+    "en": "Calibrated views to mesh (Pixal3D)",
+    "fr": "Vues calibrées vers maillage (Pixal3D)"
+  },
+  "Calibrated views.": {
+    "en": "Calibrated views.",
+    "fr": "Vues calibrées."
+  },
+  "Camera distance.": {
+    "en": "Camera distance.",
+    "fr": "Distance de la caméra."
+  },
+  "Cascade resolution.": {
+    "en": "Cascade resolution.",
+    "fr": "Résolution de la cascade."
+  },
+  "Cfg strength": {
+    "en": "Cfg strength",
+    "fr": "Intensité du guidage CFG"
+  },
+  "Choose real for photos or synthetic for renders.": {
+    "en": "Choose real for photos or synthetic for renders.",
+    "fr": "Choisissez real pour les photos ou synthetic pour les rendus."
+  },
+  "Classifier-free guidance strength.": {
+    "en": "Classifier-free guidance strength.",
+    "fr": "Intensité du guidage sans classificateur."
+  },
+  "Crop margin": {
+    "en": "Crop margin",
+    "fr": "Marge de recadrage"
+  },
+  "Crop multiplier. Zero follows the selected mode.": {
+    "en": "Crop multiplier. Zero follows the selected mode.",
+    "fr": "Facteur de recadrage. Zéro reprend la valeur du mode choisi."
+  },
+  "DDIM noise parameter.": {
+    "en": "DDIM noise parameter.",
+    "fr": "Paramètre de bruit DDIM."
+  },
+  "DDIM sampling steps.": {
+    "en": "DDIM sampling steps.",
+    "fr": "Étapes d’échantillonnage DDIM."
+  },
+  "DINOv3 precision.": {
+    "en": "DINOv3 precision.",
+    "fr": "Précision de DINOv3."
+  },
+  "Ddim steps": {
+    "en": "Ddim steps",
+    "fr": "Étapes DDIM"
+  },
+  "Depth conditioning for Material Anything.": {
+    "en": "Depth conditioning for Material Anything.",
+    "fr": "Conditionnement par profondeur pour Material Anything."
+  },
+  "Describe the current view in the prompt.": {
+    "en": "Describe the current view in the prompt.",
+    "fr": "Décrire la vue actuelle dans la consigne."
+  },
+  "Describe the object and its materials.": {
+    "en": "Describe the object and its materials.",
+    "fr": "Décrivez l’objet et ses matériaux."
+  },
+  "Dinov3 dtype": {
+    "en": "Dinov3 dtype",
+    "fr": "Précision DINOv3"
+  },
+  "Disable repaint after the first view.": {
+    "en": "Disable repaint after the first view.",
+    "fr": "Désactiver la retouche après la première vue."
+  },
+  "Dist": {
+    "en": "Dist",
+    "fr": "Distance"
+  },
+  "Eta": {
+    "en": "Eta",
+    "fr": "Êta"
+  },
+  "Experimental Windows build. Requires CUDA 12.8 and MSVC for nvdiffrast. LocalMesh stays separate.": {
+    "en": "Experimental Windows build. Requires CUDA 12.8 and MSVC for nvdiffrast. LocalMesh stays separate.",
+    "fr": "Version Windows expérimentale. nvdiffrast nécessite CUDA 12.8 et MSVC. LocalMesh reste indépendant."
+  },
+  "Experimental. Export a 3D Gaussian PLY with camera parameters. Inspect the splats in the 3D viewer.": {
+    "en": "Experimental. Export a 3D Gaussian PLY with camera parameters. Inspect the splats in the 3D viewer.",
+    "fr": "Expérimental. Exportez les gaussiennes 3D en PLY avec les paramètres de caméra. Examinez le résultat dans la vue 3D."
+  },
+  "Experimental. Install Idol, DINOv3 H+ and the FLUX.2 VAE. CPU sampling is slow.": {
+    "en": "Experimental. Install Idol, DINOv3 H+ and the FLUX.2 VAE. CPU sampling is slow.",
+    "fr": "Expérimental. Installez Idol, DINOv3 H+ et le VAE de FLUX.2. L’échantillonnage sur CPU est lent."
+  },
+  "Experimental. Predict albedo, roughness, metallic and bump maps from a mesh with UVs and a prompt.": {
+    "en": "Experimental. Predict albedo, roughness, metallic and bump maps from a mesh with UVs and a prompt.",
+    "fr": "Expérimental. Générez les cartes d’albédo, de rugosité, de métallicité et de relief à partir d’un maillage avec UV et d’une consigne."
+  },
+  "Experimental. Reconstruct a textured object from one image. Use a cut-out or install RMBG-2.0.": {
+    "en": "Experimental. Reconstruct a textured object from one image. Use a cut-out or install RMBG-2.0.",
+    "fr": "Expérimental. Reconstruisez un objet texturé à partir d’une image. Utilisez un sujet détouré ou installez RMBG-2.0."
+  },
+  "Experimental. Requires CUDA 12.4 and a C++ compiler for PyTorch3D.": {
+    "en": "Experimental. Requires CUDA 12.4 and a C++ compiler for PyTorch3D.",
+    "fr": "Expérimental. PyTorch3D nécessite CUDA 12.4 et un compilateur C++."
+  },
+  "Experimental. Run the original Microsoft pipeline. Use a cut-out or install RMBG-2.0.": {
+    "en": "Experimental. Run the original Microsoft pipeline. Use a cut-out or install RMBG-2.0.",
+    "fr": "Expérimental. Exécutez le pipeline original de Microsoft. Utilisez un sujet détouré ou installez RMBG-2.0."
+  },
+  "Experimental. Select images in camera order and provide transforms.json. File names inside the JSON are ignored.": {
+    "en": "Experimental. Select images in camera order and provide transforms.json. File names inside the JSON are ignored.",
+    "fr": "Expérimental. Sélectionnez les images dans l’ordre des caméras et indiquez transforms.json. Les noms de fichiers du JSON sont ignorés."
+  },
+  "Extend pixel": {
+    "en": "Extend pixel",
+    "fr": "Marge en pixels"
+  },
+  "Feature upsampling for Pixal3D.": {
+    "en": "Feature upsampling for Pixal3D.",
+    "fr": "Suréchantillonnage des caractéristiques pour Pixal3D."
+  },
+  "File downloaded from the official model page.": {
+    "en": "File downloaded from the official model page.",
+    "fr": "Fichier téléchargé depuis la page officielle du modèle."
+  },
+  "Gaussian count, a multiple of 32.": {
+    "en": "Gaussian count, a multiple of 32.",
+    "fr": "Nombre de gaussiennes, multiple de 32."
+  },
+  "Gaussian splats": {
+    "en": "Gaussian splats",
+    "fr": "Gaussiennes 3D"
+  },
+  "Generate PBR materials (Material Anything)": {
+    "en": "Generate PBR materials (Material Anything)",
+    "fr": "Générer des matériaux PBR (Material Anything)"
+  },
+  "Guidance rescaling factor.": {
+    "en": "Guidance rescaling factor.",
+    "fr": "Facteur de remise à l’échelle du guidage."
+  },
+  "Horizontal field of view in radians. Zero uses MoGe-2.": {
+    "en": "Horizontal field of view in radians. Zero uses MoGe-2.",
+    "fr": "Champ de vision horizontal en radians. Zéro utilise MoGe-2."
+  },
+  "Image encoder for Idol.": {
+    "en": "Image encoder for Idol.",
+    "fr": "Encodeur d’image pour Idol."
+  },
+  "Image resolution": {
+    "en": "Image resolution",
+    "fr": "Résolution de l’image"
+  },
+  "Image to Gaussians (Idol)": {
+    "en": "Image to Gaussians (Idol)",
+    "fr": "Image vers gaussiennes 3D (Idol)"
+  },
+  "Image to mesh (Microsoft TRELLIS.2)": {
+    "en": "Image to mesh (Microsoft TRELLIS.2)",
+    "fr": "Image vers maillage (Microsoft TRELLIS.2)"
+  },
+  "Image to mesh (Pixal3D)": {
+    "en": "Image to mesh (Pixal3D)",
+    "fr": "Image vers maillage (Pixal3D)"
+  },
+  "Initial generation strength.": {
+    "en": "Initial generation strength.",
+    "fr": "Intensité de la génération initiale."
+  },
+  "Light grey": {
+    "en": "Light grey",
+    "fr": "Gris clair"
+  },
+  "Load models on demand to reduce GPU memory use.": {
+    "en": "Load models on demand to reduce GPU memory use.",
+    "fr": "Charger les modèles à la demande pour réduire la consommation de mémoire vidéo."
+  },
+  "Local image, imported automatically for the job.": {
+    "en": "Local image, imported automatically for the job.",
+    "fr": "Image locale importée automatiquement pour cette tâche."
+  },
+  "Local single mesh with UVs in GLB or OBJ format. Imported automatically.": {
+    "en": "Local single mesh with UVs in GLB or OBJ format. Imported automatically.",
+    "fr": "Maillage unique avec UV au format GLB ou OBJ. Import local automatique."
+  },
+  "Local transforms.json in Blender camera convention.": {
+    "en": "Local transforms.json in Blender camera convention.",
+    "fr": "Fichier transforms.json local utilisant la convention de caméra de Blender."
+  },
+  "Manual fov": {
+    "en": "Manual fov",
+    "fr": "Champ de vision manuel"
+  },
+  "Max num tokens": {
+    "en": "Max num tokens",
+    "fr": "Nombre maximal de jetons"
+  },
+  "Maximum number of latent tokens.": {
+    "en": "Maximum number of latent tokens.",
+    "fr": "Nombre maximal de jetons latents."
+  },
+  "Mesh scale": {
+    "en": "Mesh scale",
+    "fr": "Échelle du maillage"
+  },
+  "Mid grey": {
+    "en": "Mid grey",
+    "fr": "Gris moyen"
+  },
+  "N prompt": {
+    "en": "N prompt",
+    "fr": "Consigne négative"
+  },
+  "Navy": {
+    "en": "Navy",
+    "fr": "Bleu marine"
+  },
+  "Negative prompt.": {
+    "en": "Negative prompt.",
+    "fr": "Consigne négative."
+  },
+  "New strength": {
+    "en": "New strength",
+    "fr": "Intensité initiale"
+  },
+  "No repaint": {
+    "en": "No repaint",
+    "fr": "Sans retouche"
+  },
+  "No update": {
+    "en": "No update",
+    "fr": "Sans mise à jour"
+  },
+  "Num gaussians": {
+    "en": "Num gaussians",
+    "fr": "Nombre de gaussiennes"
+  },
+  "Num views": {
+    "en": "Num views",
+    "fr": "Nombre de vues"
+  },
+  "Number of sampling steps for this stage.": {
+    "en": "Number of sampling steps for this stage.",
+    "fr": "Nombre de pas d’échantillonnage pour cette étape."
+  },
+  "Only the VAE is required by Idol.": {
+    "en": "Only the VAE is required by Idol.",
+    "fr": "Idol requiert uniquement le VAE."
+  },
+  "Optimize": {
+    "en": "Optimize",
+    "fr": "Optimiser"
+  },
+  "Optional automatic field of view for Pixal3D.": {
+    "en": "Optional automatic field of view for Pixal3D.",
+    "fr": "Estimation automatique facultative du champ de vision pour Pixal3D."
+  },
+  "Optional for transparent cut-outs. Required for opaque inputs.": {
+    "en": "Optional for transparent cut-outs. Required for opaque inputs.",
+    "fr": "Facultatif pour les images détourées. Requis pour les images opaques."
+  },
+  "Optional input colour texture. Otherwise use the GLB texture or white.": {
+    "en": "Optional input colour texture. Otherwise use the GLB texture or white.",
+    "fr": "Texture couleur facultative. À défaut, le moteur utilise celle du GLB ou du blanc."
+  },
+  "Ordered local images, imported automatically.": {
+    "en": "Ordered local images, imported automatically.",
+    "fr": "Images locales ordonnées, importées automatiquement."
+  },
+  "Original Microsoft image pipeline.": {
+    "en": "Original Microsoft image pipeline.",
+    "fr": "Pipeline image original de Microsoft."
+  },
+  "PBR prediction and UV refinement.": {
+    "en": "PBR prediction and UV refinement.",
+    "fr": "Prédiction PBR et affinage UV."
+  },
+  "Pipeline type": {
+    "en": "Pipeline type",
+    "fr": "Type de pipeline"
+  },
+  "Prompt": {
+    "en": "Prompt",
+    "fr": "Consigne"
+  },
+  "Reference width for camera estimation.": {
+    "en": "Reference width for camera estimation.",
+    "fr": "Largeur de référence pour estimer la caméra."
+  },
+  "Remesh before baking the textures.": {
+    "en": "Remesh before baking the textures.",
+    "fr": "Remailler avant de calculer les textures."
+  },
+  "Request access on the official model page and import the indicated file.": {
+    "en": "Request access on the official model page and import the indicated file.",
+    "fr": "Demandez l’accès sur la page officielle du modèle puis importez le fichier indiqué."
+  },
+  "Rescale t": {
+    "en": "Rescale t",
+    "fr": "Décalage temporel"
+  },
+  "Sampling device.": {
+    "en": "Sampling device.",
+    "fr": "Périphérique d’échantillonnage."
+  },
+  "Sampling grid and cascade mode.": {
+    "en": "Sampling grid and cascade mode.",
+    "fr": "Grille d’échantillonnage et mode de cascade."
+  },
+  "Scale for camera estimation.": {
+    "en": "Scale for camera estimation.",
+    "fr": "Échelle pour estimer la caméra."
+  },
+  "Shape slat guidance rescale": {
+    "en": "Shape slat guidance rescale",
+    "fr": "Échelle du guidage (forme)"
+  },
+  "Shape slat guidance strength": {
+    "en": "Shape slat guidance strength",
+    "fr": "Intensité du guidage (forme)"
+  },
+  "Shape slat rescale t": {
+    "en": "Shape slat rescale t",
+    "fr": "Décalage temporel (forme)"
+  },
+  "Shape slat sampling steps": {
+    "en": "Shape slat sampling steps",
+    "fr": "Pas d’échantillonnage (forme)"
+  },
+  "Shared DINOv3 encoder for reconstruction.": {
+    "en": "Shared DINOv3 encoder for reconstruction.",
+    "fr": "Encodeur DINOv3 partagé pour la reconstruction."
+  },
+  "Shared Pixal3D decoders.": {
+    "en": "Shared Pixal3D decoders.",
+    "fr": "Décodeurs Pixal3D partagés."
+  },
+  "Shared sparse structure decoder.": {
+    "en": "Shared sparse structure decoder.",
+    "fr": "Décodeur de structure éparse partagé."
+  },
+  "Single view.": {
+    "en": "Single view.",
+    "fr": "Vue unique."
+  },
+  "Single-image Gaussian splatting.": {
+    "en": "Single-image Gaussian splatting.",
+    "fr": "Gaussiennes 3D à partir d’une image."
+  },
+  "Skip updates to previously projected regions.": {
+    "en": "Skip updates to previously projected regions.",
+    "fr": "Ignorer la mise à jour des régions déjà projetées."
+  },
+  "Smooth mask": {
+    "en": "Smooth mask",
+    "fr": "Lisser le masque"
+  },
+  "Smooth the projection mask.": {
+    "en": "Smooth the projection mask.",
+    "fr": "Lisser le masque de projection."
+  },
+  "Ss guidance rescale": {
+    "en": "Ss guidance rescale",
+    "fr": "Échelle du guidage (structure)"
+  },
+  "Ss guidance strength": {
+    "en": "Ss guidance strength",
+    "fr": "Intensité du guidage (structure)"
+  },
+  "Ss rescale t": {
+    "en": "Ss rescale t",
+    "fr": "Décalage temporel (structure)"
+  },
+  "Ss sampling steps": {
+    "en": "Ss sampling steps",
+    "fr": "Pas d’échantillonnage (structure)"
+  },
+  "Strength for overlapping regions.": {
+    "en": "Strength for overlapping regions.",
+    "fr": "Intensité dans les régions de recouvrement."
+  },
+  "Target triangle count after simplification.": {
+    "en": "Target triangle count after simplification.",
+    "fr": "Nombre de triangles visé après simplification."
+  },
+  "Tex slat guidance rescale": {
+    "en": "Tex slat guidance rescale",
+    "fr": "Échelle du guidage (texture)"
+  },
+  "Tex slat guidance strength": {
+    "en": "Tex slat guidance strength",
+    "fr": "Intensité du guidage (texture)"
+  },
+  "Tex slat rescale t": {
+    "en": "Tex slat rescale t",
+    "fr": "Décalage temporel (texture)"
+  },
+  "Tex slat sampling steps": {
+    "en": "Tex slat sampling steps",
+    "fr": "Pas d’échantillonnage (texture)"
+  },
+  "Text conditioning for Material Anything.": {
+    "en": "Text conditioning for Material Anything.",
+    "fr": "Conditionnement par texte pour Material Anything."
+  },
+  "Texture": {
+    "en": "Texture",
+    "fr": "Texture"
+  },
+  "Texture blending factor.": {
+    "en": "Texture blending factor.",
+    "fr": "Facteur de mélange des textures."
+  },
+  "Texture width in pixels.": {
+    "en": "Texture width in pixels.",
+    "fr": "Largeur de la texture en pixels."
+  },
+  "Time shift towards high noise.": {
+    "en": "Time shift towards high noise.",
+    "fr": "Décalage temporel vers le bruit élevé."
+  },
+  "Transforms": {
+    "en": "Transforms",
+    "fr": "Transformations"
+  },
+  "Update strength": {
+    "en": "Update strength",
+    "fr": "Intensité de mise à jour"
+  },
+  "Use the first N views. Zero uses every supplied view.": {
+    "en": "Use the first N views. Zero uses every supplied view.",
+    "fr": "Utiliser les N premières vues. Zéro sélectionne toutes les vues fournies."
+  },
+  "Use torch.compile for CUDA sampling.": {
+    "en": "Use torch.compile for CUDA sampling.",
+    "fr": "Utiliser torch.compile pour l’échantillonnage CUDA."
+  },
+  "View threshold": {
+    "en": "View threshold",
+    "fr": "Seuil de visibilité"
+  },
+  "Violet": {
+    "en": "Violet",
+    "fr": "Violet"
+  },
+  "Visibility threshold.": {
+    "en": "Visibility threshold.",
+    "fr": "Seuil de visibilité."
+  },
+  "CyModelHub is unavailable. Showing local model availability.": {
+    "en": "CyModelHub is unavailable. Showing local model availability.",
+    "fr": "CyModelHub est indisponible. Seuls les modèles locaux sont affichés comme disponibles."
+  },
+  "Show installation requirements": {
+    "en": "Show installation requirements",
+    "fr": "Voir les prérequis d’installation"
+  },
+  "Show all engines and models": {
+    "en": "Show all engines and models",
+    "fr": "Afficher tous les moteurs et modèles"
   }
 }

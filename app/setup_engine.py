@@ -380,6 +380,8 @@ def install_environment(name, cpu_only=False):
     torch_spec = spec.get('torch')
     constraints = []
     if torch_spec:
+        if cpu_only and not torch_spec.get('cpu'):
+            raise SystemExit(f'{name} requires CUDA. No CPU build is available.')
         block = torch_spec['cpu'] if cpu_only else torch_spec
         pip(python, 'install', '--index-url', block['index'], *block['packages'], env=env)
         constraints = [p.split('+')[0] for p in block['packages']]

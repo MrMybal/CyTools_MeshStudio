@@ -13,7 +13,7 @@ Source  : https://github.com/MrMybal/CyTools_MeshStudio
 Copyright (c) 2026 Cyberalien.
 
 
-CyToolsCore SDK 0.12.0
+CyToolsCore SDK 0.15.1
 ----------------------
 The runtime, the scheduler, the transports (CLI, MCP) and the scaffold files in app/.
 Licence : MIT. Copyright (c) 2026 Cyberalien.
@@ -23,9 +23,8 @@ Source  : https://github.com/MrMybal/CyToolsCore
 Guides  : in that repository, README.md, Docs/CreatingYourFirstCyTool.md,
           Docs/Licensing.md and Docs/UpdateExistingProducts.md. The documents under
           app/Docs that describe the SDK are copies of its own.
-Install : app/requirements.txt installs it from the repository, pinned to commit
-          a8d200f2d0baaade1633e0683663b4506c595f74. The release archives carry the wheel
-          built from that commit in app/wheels; its own copy of the licence is inside it.
+Install : app/packages/cytools_core-0.15.1-py3-none-win_amd64.whl
+          app/packages/native-core.json records its SHA-256 and native revisions.
 The MIT licence of the SDK does not change the licence of CyTools_MeshStudio itself.
 
 
@@ -103,11 +102,22 @@ CyDoc 0.1.0 (MIT)
 https://github.com/MrMybal/CyDoc
 Revision: 6ddf9a582defb2f11fbb3f992afef6f98dcadc93
 
-CyToolsCore 0.14.1 native communication: https://github.com/MrMybal/CyToolsCore
+CyToolsCore 0.15.1 native communication: https://github.com/MrMybal/CyToolsCore
 CyMCPSDK 0.8.0 (MIT): https://github.com/MrMybal/CyMCPSDK
 Native dependency notices: CyMCPSDK-MIT.txt, nlohmann-json-MIT.txt, cpp-httplib-MIT.txt, PicoSHA2-MIT.txt
 
-CyMCPSDK native revision: 34d4bcae126bc83d1a2925b5047dac36e3d09d92
+CyMCPSDK native revision: 721df76c33e49d7d7b05bb55dc388e2b2207184b
 
 CyModelHub MIT client and optional external service
 https://github.com/MrMybal/CyModelHub
+
+Optional research engines downloaded separately
+------------------------------------------------
+Pixal3D             https://github.com/TencentARC/Pixal3D
+Idol SDK            https://github.com/speridlabs/idol-sdk
+Material Anything   https://github.com/3DTopia/MaterialAnything
+TRELLIS.2           https://github.com/microsoft/TRELLIS.2
+NAF                 https://github.com/valeoai/NAF
+MoGe                https://github.com/microsoft/MoGe
+Source revisions and model licences are listed in app/Docs/ThirdPartyNotices.md.
+Weights and upstream engine checkouts are excluded from the application.

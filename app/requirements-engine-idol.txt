@@ -1,0 +1,13 @@
+# Eager SDK. CUDA kernels and the hosted demo are optional upstream extras.
+transformers==5.5.4
+diffusers==0.40.0
+accelerate==1.13.0
+huggingface_hub>=1.23,<2
+safetensors>=0.6
+tensordict==0.10.0
+numpy>=1.26,<3
+pillow>=10
+plyfile==1.1.3
+tqdm>=4.66
+einops>=0.8
+triton-windows>=3.4,<3.5; sys_platform == 'win32'

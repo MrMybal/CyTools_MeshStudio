@@ -57,6 +57,8 @@ def action(text, glyph, tr):
 
 def filter_for(field, schema):
     kind = schema.get('x-cy-kind', '')
+    if field == 'transforms':
+        return ['JSON', '*.json', *ANY_FILTER]
     if kind == 'Image' or field in IMAGE_FIELDS:
         return IMAGE_FILTER
     if kind == 'Video' or field in VIDEO_FIELDS:

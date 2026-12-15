@@ -196,6 +196,886 @@
           "label": "dinov2_vitl14_reg4_pretrain.pth (about 1.2 GB; no published hash, recorded on download)"
         }
       ]
+    },
+    "idol": {
+      "directory": "data/models/idol",
+      "label": "Idol",
+      "page": "https://huggingface.co/speridlabs/idol",
+      "license": "Apache-2.0",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "Idol",
+          "repo": "speridlabs/idol",
+          "revision": "2731c2291fc65a797c5cb627a5e5526fc1490902",
+          "files": [
+            {
+              "path": "birefnet.safetensors",
+              "size": 444466856,
+              "sha256": "44bbc97b041f879975d0d6d538b8e66a25eb04d1f49aab40697544cdd97eaa8e"
+            },
+            {
+              "path": "config.json",
+              "size": 1335,
+              "gitBlob": "e73c149c65ba2195d9c0ee37f0a9a08194a5cf5a"
+            },
+            {
+              "path": "decoder.safetensors",
+              "size": 203171696,
+              "sha256": "9da4d7676bfcadb1c3fdfbff796e6257dadf82d26ec05be7717c79b2b13a1c4e"
+            },
+            {
+              "path": "decoder_gs.safetensors",
+              "size": 949083036,
+              "sha256": "3087eb8ee5763206a53e4078acf2a1bf382dab5147d407ec13a2cf39c04cc544"
+            },
+            {
+              "path": "denoiser.safetensors",
+              "size": 1482258308,
+              "sha256": "ded2cacf671bf3978ebc62729087abdbd318ef4752e6805b4c9fc8ffa51fe716"
+            }
+          ]
+        }
+      ],
+      "repository": "speridlabs/idol",
+      "revision": "2731c2291fc65a797c5cb627a5e5526fc1490902",
+      "family": "reconstruction",
+      "engine": "idol",
+      "backends": [
+        "idol"
+      ],
+      "purpose": "Single-image Gaussian splatting.",
+      "nonCommercial": false
+    },
+    "dinov3-vith16plus": {
+      "directory": "data/models/dinov3-vith16plus",
+      "label": "DINOv3 ViT-H+/16",
+      "page": "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m",
+      "license": "Meta DINOv3 License",
+      "items": [
+        {
+          "kind": "manual",
+          "target": "config.json",
+          "label": "DINOv3 ViT-H+/16 / config.json",
+          "page": "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m/blob/c807c9eeea853df70aec4069e6f56b28ddc82acc/config.json",
+          "accepts": [
+            ".json"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 744,
+          "size": 744,
+          "gitBlob": "136174e19cf92f5af441d1b42b4534a81e831b97"
+        },
+        {
+          "kind": "manual",
+          "target": "model.safetensors",
+          "label": "DINOv3 ViT-H+/16 / model.safetensors",
+          "page": "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m/blob/c807c9eeea853df70aec4069e6f56b28ddc82acc/model.safetensors",
+          "accepts": [
+            ".safetensors"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 3362432800,
+          "size": 3362432800,
+          "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d"
+        }
+      ],
+      "repository": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+      "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
+      "family": "features",
+      "engine": "idol",
+      "backends": [
+        "idol"
+      ],
+      "purpose": "Image encoder for Idol.",
+      "nonCommercial": false
+    },
+    "flux2-vae": {
+      "directory": "data/models/flux2-vae",
+      "label": "FLUX.2-dev VAE",
+      "page": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
+      "license": "FLUX.2 [dev] Non-Commercial License",
+      "items": [
+        {
+          "kind": "manual",
+          "target": "vae/config.json",
+          "label": "FLUX.2-dev VAE / vae/config.json",
+          "page": "https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/e8af80c9dd820ab07ee4171d024f03e5c4b3024b/vae/config.json",
+          "accepts": [
+            ".json"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 770,
+          "size": 770,
+          "gitBlob": "183bd5fa89fc62dabcd40abfad5fca243407d6e5"
+        },
+        {
+          "kind": "manual",
+          "target": "vae/diffusion_pytorch_model.safetensors",
+          "label": "FLUX.2-dev VAE / vae/diffusion_pytorch_model.safetensors",
+          "page": "https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/e8af80c9dd820ab07ee4171d024f03e5c4b3024b/vae/diffusion_pytorch_model.safetensors",
+          "accepts": [
+            ".safetensors"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 336213556,
+          "size": 336213556,
+          "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5"
+        }
+      ],
+      "repository": "black-forest-labs/FLUX.2-dev",
+      "revision": "e8af80c9dd820ab07ee4171d024f03e5c4b3024b",
+      "family": "features",
+      "engine": "idol",
+      "backends": [
+        "idol"
+      ],
+      "purpose": "Only the VAE is required by Idol.",
+      "nonCommercial": true
+    },
+    "dinov3-vitl16": {
+      "directory": "data/models/dinov3-vitl16",
+      "label": "DINOv3 ViT-L/16",
+      "page": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "license": "Meta DINOv3 License",
+      "items": [
+        {
+          "kind": "manual",
+          "target": "config.json",
+          "label": "DINOv3 ViT-L/16 / config.json",
+          "page": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/blob/ea8dc2863c51be0a264bab82070e3e8836b02d51/config.json",
+          "accepts": [
+            ".json"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 745,
+          "size": 745,
+          "gitBlob": "ab2a8b183fd4fd5213e9898a7f499c7c857b1a86"
+        },
+        {
+          "kind": "manual",
+          "target": "model.safetensors",
+          "label": "DINOv3 ViT-L/16 / model.safetensors",
+          "page": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/blob/ea8dc2863c51be0a264bab82070e3e8836b02d51/model.safetensors",
+          "accepts": [
+            ".safetensors"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 1212559808,
+          "size": 1212559808,
+          "sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+        },
+        {
+          "kind": "manual",
+          "target": "preprocessor_config.json",
+          "label": "DINOv3 ViT-L/16 / preprocessor_config.json",
+          "page": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/blob/ea8dc2863c51be0a264bab82070e3e8836b02d51/preprocessor_config.json",
+          "accepts": [
+            ".json"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 585,
+          "size": 585,
+          "gitBlob": "0126173c1ab7b75bbd9102e37de8a56ffe0a012b"
+        }
+      ],
+      "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+      "family": "features",
+      "engine": "trellis",
+      "backends": [
+        "trellis",
+        "pixal3d",
+        "trellis2"
+      ],
+      "purpose": "Shared DINOv3 encoder for reconstruction.",
+      "nonCommercial": false
+    },
+    "rmbg2-onnx": {
+      "directory": "data/models/rmbg2-onnx",
+      "label": "RMBG-2.0 ONNX",
+      "page": "https://huggingface.co/briaai/RMBG-2.0",
+      "license": "BRIA RMBG-2.0 terms",
+      "items": [
+        {
+          "kind": "manual",
+          "target": "onnx/model.onnx",
+          "label": "RMBG-2.0 ONNX / onnx/model.onnx",
+          "page": "https://huggingface.co/briaai/RMBG-2.0/blob/6a88d6a65119856a743be87ec1e6bee6f08e1f93/onnx/model.onnx",
+          "accepts": [
+            ".onnx"
+          ],
+          "note": "Request access on the official model page and import the indicated file.",
+          "maxBytes": 1024331469,
+          "size": 1024331469,
+          "sha256": "5b486f08200f513f460da46dd701db5fbb47d79b4be4b708a19444bcd4e79958"
+        }
+      ],
+      "repository": "briaai/RMBG-2.0",
+      "revision": "6a88d6a65119856a743be87ec1e6bee6f08e1f93",
+      "family": "matting",
+      "engine": "voxel3d",
+      "backends": [
+        "pixal3d",
+        "trellis2"
+      ],
+      "purpose": "Optional for transparent cut-outs. Required for opaque inputs.",
+      "nonCommercial": true
+    },
+    "trellis-image-large": {
+      "directory": "data/models/trellis-image-large",
+      "label": "TRELLIS-image-large (sparse decoder)",
+      "page": "https://huggingface.co/microsoft/TRELLIS-image-large",
+      "license": "MIT",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "TRELLIS-image-large (sparse decoder)",
+          "repo": "microsoft/TRELLIS-image-large",
+          "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+          "files": [
+            {
+              "path": "ckpts/ss_dec_conv3d_16l8_fp16.json",
+              "size": 245,
+              "gitBlob": "9f3affaf13ab29fe48105229da9fab72ea8de716"
+            },
+            {
+              "path": "ckpts/ss_dec_conv3d_16l8_fp16.safetensors",
+              "size": 147591972,
+              "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
+            }
+          ]
+        }
+      ],
+      "repository": "microsoft/TRELLIS-image-large",
+      "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+      "family": "reconstruction",
+      "engine": "trellis",
+      "backends": [
+        "trellis",
+        "trellis2"
+      ],
+      "purpose": "Shared sparse structure decoder.",
+      "nonCommercial": false
+    },
+    "trellis2-microsoft": {
+      "directory": "data/models/trellis2-microsoft",
+      "label": "TRELLIS.2-4B (Microsoft)",
+      "page": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "license": "MIT",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "TRELLIS.2-4B (Microsoft)",
+          "repo": "microsoft/TRELLIS.2-4B",
+          "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+          "files": [
+            {
+              "path": "ckpts/shape_dec_next_dc_f16c32_fp16.json",
+              "size": 678,
+              "gitBlob": "e46164e905de0e68328f5f4b1f128b8dac608d97"
+            },
+            {
+              "path": "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors",
+              "size": 948490494,
+              "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+              "size": 458,
+              "gitBlob": "cfd8d761e89aad595e97ec0cfe4b8469c9053583"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+              "size": 2584574424,
+              "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json",
+              "size": 458,
+              "gitBlob": "6e39aacbf7bd43d16d3dad35c95d43c0b17d6a4f"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+              "size": 2584574424,
+              "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.json",
+              "size": 458,
+              "gitBlob": "d949ce887c62645f6a927ee66bba2a0df56e383e"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.safetensors",
+              "size": 2584672728,
+              "sha256": "580401269059a339b8318ab9ced459a13ba63391721c83a6c383198c29e77686"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_512_bf16.json",
+              "size": 458,
+              "gitBlob": "b260bbc6cce80ccd7b61e32a40474225522b2043"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_512_bf16.safetensors",
+              "size": 2584672728,
+              "sha256": "8371aa1c5d13be79dcd5ddfd2cf3835e902e204dc34427169a1c702828e1a94d"
+            },
+            {
+              "path": "ckpts/ss_flow_img_dit_1_3B_64_bf16.json",
+              "size": 467,
+              "gitBlob": "f71c87cda44a9a940fa3a2d250a0944d606d2245"
+            },
+            {
+              "path": "ckpts/ss_flow_img_dit_1_3B_64_bf16.safetensors",
+              "size": 2584426920,
+              "sha256": "ca01377c485bec418076d38ee80166d32dc776d744f2553b835cba1e97a7abf6"
+            },
+            {
+              "path": "ckpts/tex_dec_next_dc_f16c32_fp16.json",
+              "size": 705,
+              "gitBlob": "e17107bef522e2aded7b3bc22ef421b57e16e779"
+            },
+            {
+              "path": "ckpts/tex_dec_next_dc_f16c32_fp16.safetensors",
+              "size": 948458812,
+              "sha256": "97ea69addea2ecd9312910f5f548234665eef51c088386180b7cd5b258645e3c"
+            },
+            {
+              "path": "pipeline.json",
+              "size": 4186,
+              "gitBlob": "f5ec14c7f71b3d7f2cb0221c5f568a6871dc5e90"
+            }
+          ]
+        }
+      ],
+      "repository": "microsoft/TRELLIS.2-4B",
+      "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+      "family": "reconstruction",
+      "engine": "voxel3d",
+      "backends": [
+        "trellis2"
+      ],
+      "purpose": "Original Microsoft image pipeline.",
+      "nonCommercial": false
+    },
+    "pixal3d-decoders": {
+      "directory": "data/models/pixal3d-decoders",
+      "label": "Pixal3D decoders",
+      "page": "https://huggingface.co/TencentARC/Pixal3D",
+      "license": "MIT",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "Pixal3D decoders",
+          "repo": "TencentARC/Pixal3D",
+          "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+          "files": [
+            {
+              "path": "ckpts/shape_dec_next_dc_f16c32_fp16.json",
+              "size": 678,
+              "gitBlob": "e46164e905de0e68328f5f4b1f128b8dac608d97"
+            },
+            {
+              "path": "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors",
+              "size": 948490494,
+              "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+            },
+            {
+              "path": "ckpts/ss_dec_conv3d_16l8_fp16.json",
+              "size": 245,
+              "gitBlob": "9f3affaf13ab29fe48105229da9fab72ea8de716"
+            },
+            {
+              "path": "ckpts/ss_dec_conv3d_16l8_fp16.safetensors",
+              "size": 147591972,
+              "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
+            },
+            {
+              "path": "ckpts/tex_dec_next_dc_f16c32_fp16.json",
+              "size": 705,
+              "gitBlob": "e17107bef522e2aded7b3bc22ef421b57e16e779"
+            },
+            {
+              "path": "ckpts/tex_dec_next_dc_f16c32_fp16.safetensors",
+              "size": 948458812,
+              "sha256": "97ea69addea2ecd9312910f5f548234665eef51c088386180b7cd5b258645e3c"
+            }
+          ]
+        }
+      ],
+      "repository": "TencentARC/Pixal3D",
+      "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "family": "reconstruction",
+      "engine": "voxel3d",
+      "backends": [
+        "pixal3d"
+      ],
+      "purpose": "Shared Pixal3D decoders.",
+      "nonCommercial": false
+    },
+    "pixal3d": {
+      "directory": "data/models/pixal3d",
+      "label": "Pixal3D",
+      "page": "https://huggingface.co/TencentARC/Pixal3D",
+      "license": "MIT",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "Pixal3D",
+          "repo": "TencentARC/Pixal3D",
+          "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+          "files": [
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+              "size": 535,
+              "gitBlob": "3628c8f5d6014a2f06d2b66162040fe84a94cbd9"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+              "size": 5546764048,
+              "sha256": "3e6d1df0e62bc5bc863320d1d63d6b996235eef4abb8b851e878c88f316369f1"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json",
+              "size": 535,
+              "gitBlob": "464b1fce1a9b03b3621d31660d93ece908b55a8f"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+              "size": 5546764048,
+              "sha256": "63569838c1da93f010e2fa805b202ecf802cc758830230abac202a81b70e5b45"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.json",
+              "size": 535,
+              "gitBlob": "c751d7b73cecd548aa2df78a0b019205e730dda4"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.safetensors",
+              "size": 5546960656,
+              "sha256": "65df179ad02f9e92bc18335d7861fadd95f268e6249217352468dd83cb79d1d0"
+            },
+            {
+              "path": "ckpts/ss_flow_img_dit_1_3B_64_bf16.json",
+              "size": 503,
+              "gitBlob": "90b55ed8a6febe9b67a0b7f98bfe76f54ae44f46"
+            },
+            {
+              "path": "ckpts/ss_flow_img_dit_1_3B_64_bf16.safetensors",
+              "size": 5359822584,
+              "sha256": "6d0147bb347eb61fa81c304cc68c7fd69d447e91870357a549b47e1d0fd77242"
+            },
+            {
+              "path": "pipeline.json",
+              "size": 4068,
+              "gitBlob": "6fe7f4717ab2bae9c51eeb7f8e3e78e0ae520ac5"
+            }
+          ]
+        }
+      ],
+      "repository": "TencentARC/Pixal3D",
+      "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "family": "reconstruction",
+      "engine": "voxel3d",
+      "backends": [
+        "pixal3d"
+      ],
+      "purpose": "Single view.",
+      "nonCommercial": false
+    },
+    "pixal3d-mv": {
+      "directory": "data/models/pixal3d-mv",
+      "label": "Pixal3D MV",
+      "page": "https://huggingface.co/TencentARC/Pixal3D",
+      "license": "MIT",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "Pixal3D MV",
+          "repo": "TencentARC/Pixal3D",
+          "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+          "files": [
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16_mv.json",
+              "size": 535,
+              "gitBlob": "3628c8f5d6014a2f06d2b66162040fe84a94cbd9"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16_mv.safetensors",
+              "size": 5546764048,
+              "sha256": "37b75c8f0f089a7e3e825dec035ac83b9c989efd14d0c8ada6a620d2be561c71"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16_mv.json",
+              "size": 535,
+              "gitBlob": "464b1fce1a9b03b3621d31660d93ece908b55a8f"
+            },
+            {
+              "path": "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16_mv.safetensors",
+              "size": 5546764048,
+              "sha256": "043a0d7fc7ee81792fcb22f836c91f5aaf69f4fda15e25c38488db13dd7b77ec"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16_mv.json",
+              "size": 535,
+              "gitBlob": "c751d7b73cecd548aa2df78a0b019205e730dda4"
+            },
+            {
+              "path": "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16_mv.safetensors",
+              "size": 5546960656,
+              "sha256": "887fed6155fea44afbdab7130858984765d04a5b809b0993db0d3f0195060d86"
+            },
+            {
+              "path": "ckpts/ss_flow_img_dit_1_3B_64_bf16_mv.json",
+              "size": 503,
+              "gitBlob": "90b55ed8a6febe9b67a0b7f98bfe76f54ae44f46"
+            },
+            {
+              "path": "ckpts/ss_flow_img_dit_1_3B_64_bf16_mv.safetensors",
+              "size": 5359822584,
+              "sha256": "e7ce63050e317cff70ed2c6dfcc549e668cd948c47347f31985fd4996b4ce5a6"
+            },
+            {
+              "path": "pipeline_mv.json",
+              "size": 6036,
+              "gitBlob": "da999abd22cf3e8708ab31c283f00b332100b913"
+            }
+          ]
+        }
+      ],
+      "repository": "TencentARC/Pixal3D",
+      "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "family": "reconstruction",
+      "engine": "voxel3d",
+      "backends": [
+        "pixal3d"
+      ],
+      "purpose": "Calibrated views.",
+      "nonCommercial": false
+    },
+    "moge-2-vitl": {
+      "directory": "data/models/moge-2-vitl",
+      "label": "MoGe-2 ViT-L",
+      "page": "https://huggingface.co/microsoft/moge-2-vitl",
+      "license": "CC BY-NC-SA 4.0",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "MoGe-2 ViT-L",
+          "repo": "microsoft/moge-2-vitl",
+          "revision": "5d29d9b5bfe84bf9bb6426e0222894818865d5a8",
+          "files": [
+            {
+              "path": "model.pt",
+              "size": 1305030700,
+              "sha256": "3eefd4abb2102f38f12b2d1992e5ff15e4923e5431c67dd494afe157e0111cd5"
+            }
+          ]
+        }
+      ],
+      "repository": "microsoft/moge-2-vitl",
+      "revision": "5d29d9b5bfe84bf9bb6426e0222894818865d5a8",
+      "family": "camera",
+      "engine": "voxel3d",
+      "backends": [
+        "pixal3d"
+      ],
+      "purpose": "Optional automatic field of view for Pixal3D.",
+      "nonCommercial": true
+    },
+    "naf": {
+      "directory": "data/models/naf",
+      "label": "NAF",
+      "page": "https://github.com/valeoai/NAF",
+      "license": "Apache-2.0 (code), see upstream terms for weights",
+      "repository": "valeoai/NAF",
+      "revision": "model",
+      "family": "features",
+      "engine": "voxel3d",
+      "backends": [
+        "pixal3d"
+      ],
+      "purpose": "Feature upsampling for Pixal3D.",
+      "items": [
+        {
+          "kind": "url",
+          "label": "NAF",
+          "url": "https://github.com/valeoai/NAF/releases/download/model/naf_release.pth",
+          "size": 2664431,
+          "target": "naf_release.pth",
+          "sha256": "c096c1ab2217a5c3ac136365f721685e2201379cb69d509cfb0261183847c98f"
+        }
+      ]
+    },
+    "material-estimator": {
+      "directory": "data/models/material-estimator",
+      "label": "material_estimator",
+      "page": "https://huggingface.co/xanderhuang/material_estimator",
+      "license": "Apache-2.0",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "material_estimator",
+          "repo": "xanderhuang/material_estimator",
+          "revision": "dcd4e4c213363f351f642c0e3551771bc03d1c4c",
+          "files": [
+            {
+              "path": "feature_extractor/preprocessor_config.json",
+              "size": 780,
+              "gitBlob": "c7f2d86b29c96c6db8ae37b12cc51af1b9c7d195"
+            },
+            {
+              "path": "model_index.json",
+              "size": 740,
+              "gitBlob": "890467fd50b904d661b195d971405df513236719"
+            },
+            {
+              "path": "scheduler/scheduler_config.json",
+              "size": 525,
+              "gitBlob": "8f771b5c82249502d30f0e8eed655475af3bf912"
+            },
+            {
+              "path": "text_encoder/config.json",
+              "size": 688,
+              "gitBlob": "af1cdc94e064acc92b485fe1542f8f8ff748a6df"
+            },
+            {
+              "path": "text_encoder/model.safetensors",
+              "size": 680820392,
+              "sha256": "bc1827c465450322616f06dea41596eac7d493f4e95904dcb51f0fc745c4e13f"
+            },
+            {
+              "path": "tokenizer/merges.txt",
+              "size": 524619,
+              "gitBlob": "76e821f1b6f0a9709293c3b6b51ed90980b3166b"
+            },
+            {
+              "path": "tokenizer/special_tokens_map.json",
+              "size": 574,
+              "gitBlob": "eaf8780e3c90b1af01a8574bf8596a9acebe6858"
+            },
+            {
+              "path": "tokenizer/tokenizer_config.json",
+              "size": 855,
+              "gitBlob": "bd2abe19377557ff5771584921f9b65fa041fef0"
+            },
+            {
+              "path": "tokenizer/vocab.json",
+              "size": 1059962,
+              "gitBlob": "469be27c5c010538f845f518c4f5e8574c78f7c8"
+            },
+            {
+              "path": "unet/config.json",
+              "size": 1964,
+              "gitBlob": "d8bee40eb98ef41b69d6c0439224738518942ea6"
+            },
+            {
+              "path": "unet/diffusion_pytorch_model.safetensors",
+              "size": 3727636384,
+              "sha256": "b68ef50afd8042a7d23eb6c53deb89452ebd62eb18ee3e64421d43d427a58f02"
+            },
+            {
+              "path": "vae/config.json",
+              "size": 781,
+              "gitBlob": "501bcdfd4aeef1d728f5e3ae01093282733215d5"
+            },
+            {
+              "path": "vae/diffusion_pytorch_model.safetensors",
+              "size": 167335342,
+              "sha256": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a"
+            }
+          ]
+        }
+      ],
+      "repository": "xanderhuang/material_estimator",
+      "revision": "dcd4e4c213363f351f642c0e3551771bc03d1c4c",
+      "family": "texturing",
+      "engine": "materialanything",
+      "backends": [
+        "materialanything"
+      ],
+      "purpose": "PBR prediction and UV refinement.",
+      "nonCommercial": false
+    },
+    "material-refiner": {
+      "directory": "data/models/material-refiner",
+      "label": "material_refiner",
+      "page": "https://huggingface.co/xanderhuang/material_refiner",
+      "license": "Apache-2.0",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "material_refiner",
+          "repo": "xanderhuang/material_refiner",
+          "revision": "489b7c4a2937392af2efb74931194af7f0040b06",
+          "files": [
+            {
+              "path": "feature_extractor/preprocessor_config.json",
+              "size": 780,
+              "gitBlob": "c7f2d86b29c96c6db8ae37b12cc51af1b9c7d195"
+            },
+            {
+              "path": "model_index.json",
+              "size": 662,
+              "gitBlob": "1f7ef4fee494a73d173f7efde348ddc30c444efe"
+            },
+            {
+              "path": "scheduler/scheduler_config.json",
+              "size": 525,
+              "gitBlob": "8f771b5c82249502d30f0e8eed655475af3bf912"
+            },
+            {
+              "path": "text_encoder/config.json",
+              "size": 610,
+              "gitBlob": "892024a2fece22c23a583e11df1e78e5837d1bcd"
+            },
+            {
+              "path": "text_encoder/model.safetensors",
+              "size": 680820392,
+              "sha256": "bc1827c465450322616f06dea41596eac7d493f4e95904dcb51f0fc745c4e13f"
+            },
+            {
+              "path": "tokenizer/merges.txt",
+              "size": 524619,
+              "gitBlob": "76e821f1b6f0a9709293c3b6b51ed90980b3166b"
+            },
+            {
+              "path": "tokenizer/special_tokens_map.json",
+              "size": 460,
+              "gitBlob": "ae0c5be6f35217e51c4c000fd325d8de0294e99c"
+            },
+            {
+              "path": "tokenizer/tokenizer_config.json",
+              "size": 855,
+              "gitBlob": "bd2abe19377557ff5771584921f9b65fa041fef0"
+            },
+            {
+              "path": "tokenizer/vocab.json",
+              "size": 1059962,
+              "gitBlob": "469be27c5c010538f845f518c4f5e8574c78f7c8"
+            },
+            {
+              "path": "unet/config.json",
+              "size": 1962,
+              "gitBlob": "669a540736af8fc06809b40252e8b7a99b8a4711"
+            },
+            {
+              "path": "unet/diffusion_pytorch_model.safetensors",
+              "size": 3727601824,
+              "sha256": "a9ff8da2ed0c78aae09a87cc5ba86445276cd7cddb9f7515a4c804b0fdb63f7f"
+            },
+            {
+              "path": "vae/config.json",
+              "size": 703,
+              "gitBlob": "3068e5a1976307264da145ed6418358ac95dfb03"
+            },
+            {
+              "path": "vae/diffusion_pytorch_model.safetensors",
+              "size": 167335342,
+              "sha256": "3e4c08995484ee61270175e9e7a072b66a6e4eeb5f0c266667fe1f45b90daf9a"
+            }
+          ]
+        }
+      ],
+      "repository": "xanderhuang/material_refiner",
+      "revision": "489b7c4a2937392af2efb74931194af7f0040b06",
+      "family": "texturing",
+      "engine": "materialanything",
+      "backends": [
+        "materialanything"
+      ],
+      "purpose": "PBR prediction and UV refinement.",
+      "nonCommercial": false
+    },
+    "controlnet-depth": {
+      "directory": "data/models/controlnet-depth",
+      "label": "ControlNet Depth SD 1.5",
+      "page": "https://huggingface.co/lllyasviel/ControlNet",
+      "license": "OpenRAIL",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "ControlNet Depth SD 1.5",
+          "repo": "lllyasviel/ControlNet",
+          "revision": "e78a8c4a5052a238198043ee5c0cb44e22abb9f7",
+          "files": [
+            {
+              "path": "models/control_sd15_depth.pth",
+              "size": 5710753329,
+              "sha256": "726cd0b472c4b5c0341b01afcb7fdc4a7b4ab7c37fe797fd394c9805cbef60bf"
+            }
+          ]
+        }
+      ],
+      "repository": "lllyasviel/ControlNet",
+      "revision": "e78a8c4a5052a238198043ee5c0cb44e22abb9f7",
+      "family": "texturing",
+      "engine": "materialanything",
+      "backends": [
+        "materialanything"
+      ],
+      "purpose": "Depth conditioning for Material Anything.",
+      "nonCommercial": false
+    },
+    "clip-vit-large-patch14": {
+      "directory": "data/models/clip-vit-large-patch14",
+      "label": "CLIP ViT-L/14",
+      "page": "https://huggingface.co/openai/clip-vit-large-patch14",
+      "license": "See OpenAI CLIP model card",
+      "items": [
+        {
+          "kind": "huggingface",
+          "label": "CLIP ViT-L/14",
+          "repo": "openai/clip-vit-large-patch14",
+          "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+          "files": [
+            {
+              "path": "config.json",
+              "size": 4519,
+              "gitBlob": "2c19f6666e0e163c7954df66cb901353fcad088e"
+            },
+            {
+              "path": "merges.txt",
+              "size": 524619,
+              "gitBlob": "76e821f1b6f0a9709293c3b6b51ed90980b3166b"
+            },
+            {
+              "path": "model.safetensors",
+              "size": 1710540580,
+              "sha256": "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb"
+            },
+            {
+              "path": "special_tokens_map.json",
+              "size": 389,
+              "gitBlob": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae"
+            },
+            {
+              "path": "tokenizer.json",
+              "size": 2224003,
+              "gitBlob": "580c79c6862f31d1f9bd08dd1a415ba0d0502cd9"
+            },
+            {
+              "path": "tokenizer_config.json",
+              "size": 905,
+              "gitBlob": "702bb12920b291cade3706cf215c1604d2255d93"
+            },
+            {
+              "path": "vocab.json",
+              "size": 961143,
+              "gitBlob": "4297ea6a8d2bae1fea8f48b45e257814dcb11f69"
+            }
+          ]
+        }
+      ],
+      "repository": "openai/clip-vit-large-patch14",
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "family": "features",
+      "engine": "materialanything",
+      "backends": [
+        "materialanything"
+      ],
+      "purpose": "Text conditioning for Material Anything.",
+      "nonCommercial": false
     }
   }
 }

@@ -464,6 +464,194 @@
       ],
       "estimatedBytes": 8000000000,
       "verificationNote": "Its own environment: Hi3DGen pins transformers 4.46.3, numpy 1.26.4 and timm 0.6.7 on torch 2.4, which none of the other engines can carry. The torch.hub calls of upstream (DINOv2, StableNormal) are served from the pinned checkouts and local weights: nothing is fetched while a job runs."
+    },
+    "idol": {
+      "label": "Idol SDK",
+      "directory": "runtime/engines/idol",
+      "python": "3.12",
+      "torch": {
+        "packages": [
+          "torch==2.8.0+cu128",
+          "torchvision==0.23.0+cu128"
+        ],
+        "index": "https://download.pytorch.org/whl/cu128",
+        "cpu": {
+          "index": "https://download.pytorch.org/whl/cpu",
+          "packages": [
+            "torch==2.8.0",
+            "torchvision==0.23.0"
+          ]
+        }
+      },
+      "requirements": "requirements-engine-idol.txt",
+      "sources": {
+        "idol-sdk": {
+          "repository": "https://github.com/speridlabs/idol-sdk.git",
+          "revision": "568a9621df49ef470eff92a4d971ed350fdc8d83",
+          "license": "Apache-2.0",
+          "requiredFile": "idol/pipeline.py"
+        }
+      },
+      "backends": [
+        "idol"
+      ],
+      "verify": [
+        "torch",
+        "torchvision",
+        "idol.pipeline",
+        "plyfile"
+      ],
+      "estimatedBytes": 9663676416,
+      "verificationNote": "Experimental. Install Idol, DINOv3 H+ and the FLUX.2 VAE. CPU sampling is slow.",
+      "verifyStatements": [
+        {
+          "label": "Idol encoders",
+          "code": "from diffusers.models import AutoencoderKLFlux2; from transformers import DINOv3ViTModel"
+        }
+      ]
+    },
+    "voxel3d": {
+      "label": "Pixal3D / TRELLIS.2 (Microsoft)",
+      "directory": "runtime/engines/voxel3d",
+      "python": "3.12",
+      "torch": {
+        "packages": [
+          "torch==2.8.0+cu128",
+          "torchvision==0.23.0+cu128"
+        ],
+        "index": "https://download.pytorch.org/whl/cu128"
+      },
+      "requirements": "requirements-engine-voxel3d.txt",
+      "sources": {
+        "Pixal3D": {
+          "repository": "https://github.com/TencentARC/Pixal3D.git",
+          "revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+          "license": "MIT and third-party NOTICE",
+          "requiredFile": "inference_mv.py"
+        },
+        "TRELLIS.2": {
+          "repository": "https://github.com/microsoft/TRELLIS.2.git",
+          "revision": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+          "license": "MIT and third-party components",
+          "requiredFile": "trellis2/pipelines/trellis2_image_to_3d.py"
+        },
+        "NAF": {
+          "repository": "https://github.com/valeoai/NAF.git",
+          "revision": "37f2dfc180f2de53d98bd601109c0da0dd6b0f43",
+          "license": "Apache-2.0",
+          "requiredFile": "hubconf.py"
+        },
+        "MoGe": {
+          "repository": "https://github.com/microsoft/MoGe.git",
+          "revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+          "license": "MIT code, CC BY-NC-SA 4.0 weights",
+          "requiredFile": "moge/model/v2.py"
+        }
+      },
+      "backends": [
+        "pixal3d",
+        "trellis2"
+      ],
+      "verify": [
+        "torch",
+        "torchvision",
+        "transformers",
+        "xformers.ops",
+        "natten",
+        "cumesh",
+        "flex_gemm",
+        "nvdiffrast.torch",
+        "o_voxel",
+        "moge.model.v2",
+        "src.model.naf",
+        "onnxruntime",
+        "inference",
+        "inference_mv",
+        "trellis2.pipelines.trellis2_image_to_3d",
+        "pixal3d.trainers.flow_matching.mixins.image_conditioned_proj"
+      ],
+      "estimatedBytes": 16106127360,
+      "verificationNote": "Experimental Windows build. Requires CUDA 12.8 and MSVC for nvdiffrast. LocalMesh stays separate.",
+      "wheels": {
+        "platform": "win32",
+        "baseUrl": "https://github.com/Quentincls/localmesh-engine/releases/download/wheels-cp312-cu128/",
+        "note": "Three CUDA extensions (cumesh, flex_gemm, o_voxel) plus natten, compiled against torch 2.8.0+cu128 for CPython 3.12 on Windows. They are not on PyPI and pip install cumesh would fetch a different project of the same name, so they are pinned by SHA-256 and installed with --no-deps. Linux needs a source build: not done, not claimed.",
+        "files": {
+          "cumesh-1.0-cp312-cp312-win_amd64.whl": "125077f7cdbb3f274ed599abc17634af1aa2bdaac4f0354f91671acdf28c91b3",
+          "flex_gemm-0.0.1-cp312-cp312-win_amd64.whl": "410efe0dddc64ce7379fdb157f1336b338e7bf9821c097de3d9b32839158869b",
+          "natten-0.21.6-cp312-cp312-win_amd64.whl": "9a494a9e1642775e08e187934938c661d1279ab43e6ed29af7a5bbde25d875fb",
+          "o_voxel-0.0.1-cp312-cp312-win_amd64.whl": "4126de7c3578d966a0d079d7a0eefcfbaf80dc1f28482649ba390cfed121bda3"
+        }
+      },
+      "pipExtra": [
+        {
+          "spec": "xformers==0.0.32.post2",
+          "index": "https://download.pytorch.org/whl/cu128"
+        },
+        {
+          "spec": "git+https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae",
+          "noBuildIsolation": true
+        }
+      ],
+      "verifyStatements": [
+        {
+          "label": "NATTEN CUDA",
+          "code": "import natten; assert natten.HAS_LIBNATTEN"
+        }
+      ]
+    },
+    "materialanything": {
+      "label": "Material Anything",
+      "directory": "runtime/engines/materialanything",
+      "python": "3.10",
+      "torch": {
+        "packages": [
+          "torch==2.5.1+cu124",
+          "torchvision==0.20.1+cu124"
+        ],
+        "index": "https://download.pytorch.org/whl/cu124"
+      },
+      "requirements": "requirements-engine-materialanything.txt",
+      "sources": {
+        "MaterialAnything": {
+          "repository": "https://github.com/3DTopia/MaterialAnything.git",
+          "revision": "be3d6b32a195f968540abc2ee106dc02d4b07479",
+          "license": "MIT and third-party components",
+          "requiredFile": "scripts/generate_texture_pbr_3d.py"
+        }
+      },
+      "backends": [
+        "materialanything"
+      ],
+      "verify": [
+        "torch",
+        "torchvision",
+        "pytorch3d._C",
+        "kaolin",
+        "xatlas",
+        "trimesh",
+        "lib.mesh_helper",
+        "lib.diffusion_helper",
+        "lib.projection_helper",
+        "models.unet_2d_condition_share",
+        "lib.voronoi"
+      ],
+      "estimatedBytes": 15032385536,
+      "verificationNote": "Experimental. Requires CUDA 12.4 and a C++ compiler for PyTorch3D.",
+      "pipExtra": [
+        {
+          "spec": "git+https://github.com/facebookresearch/pytorch3d.git@89653419d0973396f3eff1a381ba09a07fffc2ed",
+          "noBuildIsolation": true
+        }
+      ],
+      "wheelIndexes": [
+        {
+          "packages": [
+            "kaolin==0.17.0"
+          ],
+          "url": "https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.5.1_cu124.html"
+        }
+      ]
     }
   }
 }

@@ -1,7 +1,7 @@
 [
   {
     "kind": "SDK",
-    "name": "CyToolsCore 0.14.2",
+    "name": "CyToolsCore 0.15.1",
     "license": "MIT",
     "url": "https://github.com/MrMybal/CyToolsCore"
   },
@@ -88,6 +88,42 @@
     "name": "dinov2 (hi3dgen)",
     "license": "Apache-2.0 (code and weights)",
     "url": "https://github.com/facebookresearch/dinov2.git"
+  },
+  {
+    "kind": "Source",
+    "name": "idol-sdk (idol)",
+    "license": "Apache-2.0",
+    "url": "https://github.com/speridlabs/idol-sdk.git"
+  },
+  {
+    "kind": "Source",
+    "name": "Pixal3D (voxel3d)",
+    "license": "MIT and third-party NOTICE",
+    "url": "https://github.com/TencentARC/Pixal3D.git"
+  },
+  {
+    "kind": "Source",
+    "name": "TRELLIS.2 (voxel3d)",
+    "license": "MIT and third-party components",
+    "url": "https://github.com/microsoft/TRELLIS.2.git"
+  },
+  {
+    "kind": "Source",
+    "name": "NAF (voxel3d)",
+    "license": "Apache-2.0",
+    "url": "https://github.com/valeoai/NAF.git"
+  },
+  {
+    "kind": "Source",
+    "name": "MoGe (voxel3d)",
+    "license": "MIT code, CC BY-NC-SA 4.0 weights",
+    "url": "https://github.com/microsoft/MoGe.git"
+  },
+  {
+    "kind": "Source",
+    "name": "MaterialAnything (materialanything)",
+    "license": "MIT and third-party components",
+    "url": "https://github.com/3DTopia/MaterialAnything.git"
   },
   {
     "kind": "Runtime",

@@ -140,4 +140,14 @@ in the background at startup. The application can read verified compatible weigh
 their shared paths. Use Options to inspect or refresh the catalogue, or use
 `model_hub_sync_status` and `model_hub_sync` through CLI/MCP. Install CyModelHub separately.
 
-Direct shared-path loading is available for TripoSR, SPAR3D, WHAM and UniRig. Other engines use their existing local paths.
+Direct shared-path loading is available for TripoSR, SPAR3D, WHAM, UniRig, Pixal3D, Microsoft TRELLIS.2, Idol and Material Anything. Other engines use their existing local paths.
+
+## Experimental reconstruction and materials
+
+See [Research3D](Docs/Research3D.md#english) for inputs, outputs, installation and validation limits. When changing the pinned model plans, run these scripts from the product root with the private Python interpreter in this order.
+
+1. `app/scripts/build_catalog.py --plans-only`
+2. `app/build_manifest.py`
+3. `app/scripts/update_locales.py`
+4. `app/scripts/build_notices.py`
+5. `app/tests/test_research.py`

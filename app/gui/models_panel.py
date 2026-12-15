@@ -48,10 +48,29 @@ class ModelsPanel:
         self.filter_family = 0
         self.families = ['(all)']
         self.search = ''
+        self.focus = None
+
+    def focus_operation(self, operation, values):
+        from meshstudio.backends.registry import get
+        from meshstudio.operations.research import required_models
+
+        backend = get(operation['supportedBackends'][0])
+        params = dict(values)
+        if operation['id'] == 'views_to_mesh_pixal3d':
+            params.setdefault('images', [])
+        self.focus = (operation['name'], backend.engine, required_models(backend, params))
+        self.search, self.filter_family = '', 0
+        self.device = params.get('device', 'auto')
+        self.loaded = False
+
+    def relevant(self, item):
+        return not self.focus or item['id'] in self.focus[2] or (
+            self.focus[1] == 'voxel3d' and item['id'] == 'rmbg2-onnx')
 
     def refresh(self):
         try:
             report = self.app.jobs.run_sync('diagnose', {}, timeout=60)
+            self.app._engine_status = report.get('engines', {})
             self.engines = report.get('engines', {})
             self.backends = report.get('backends', [])
             self.models = report.get('models', [])
@@ -79,6 +98,11 @@ class ModelsPanel:
         cyui.tooltip(tr('State comes from diagnose, the same report the CLI prints.'))
         if self.error:
             cyui.callout('error', self.error)
+        if self.focus:
+            cyui.text_dim(tr(self.focus[0]))
+            imgui.same_line()
+            if cyui.button(tr('Show all engines and models'), 'secondary', small=True):
+                self.focus = None
         # What waits for the user comes first: files only they can download.
         self._draw_manual_files()
         cyui.space(6.0)
@@ -117,6 +141,8 @@ class ModelsPanel:
                     imgui.table_setup_column(title)
             imgui.table_headers_row()
             for name, info in self.engines.items():
+                if self.focus and name != self.focus[1]:
+                    continue
                 imgui.table_next_row()
                 imgui.table_next_column()
                 imgui.align_text_to_frame_padding()
@@ -132,7 +158,7 @@ class ModelsPanel:
                 if report.get('device'):
                     runtime += f" · {report['device']}"
                 cyui.text_dim(runtime)
-                cyui.tooltip(info.get('note', ''))
+                cyui.tooltip(tr(info.get('note', '')))
                 imgui.table_next_column()
                 cyui.text_dim(f"{info.get('estimatedBytes', 0) / 1024 ** 3:.1f} GiB")
                 imgui.table_next_column()
@@ -207,7 +233,7 @@ class ModelsPanel:
         family = self.families[self.filter_family] if self.filter_family else ''
         needle = self.search.strip().casefold()
         visible = [item for item in self.models
-                   if (not family or item.get('family') == family)
+                   if self.relevant(item) and (not family or item.get('family') == family)
                    and (not needle or needle in (item.get('id', '') + ' ' + item.get('name', '') + ' '
                                                  + item.get('purpose', '')).casefold())]
         total = sum(item.get('sizeBytes', 0) for item in visible)
@@ -231,7 +257,7 @@ class ModelsPanel:
                 imgui.table_next_column()
                 imgui.align_text_to_frame_padding()
                 imgui.text_unformatted(item.get('id', ''))
-                cyui.tooltip(f"{item.get('name', '')}\n{item.get('purpose', '')}\n"
+                cyui.tooltip(f"{item.get('name', '')}\n{tr(item.get('purpose', ''))}\n"
                              f"{tr('Revision')}: {item.get('revision') or tr('unknown')}\n"
                              f"{item.get('source', '')}")
                 imgui.table_next_column()
@@ -263,7 +289,7 @@ class ModelsPanel:
         self._draw_downloads()
         for warning in self.warnings[:6]:
             cyui.space(2.0)
-            cyui.callout('warning', str(warning)[:300])
+            cyui.callout('warning', tr(str(warning))[:300])
 
     def _model_action(self, item, state):
         """Install a declared model, when the application knows where its files come from."""
@@ -302,7 +328,7 @@ class ModelsPanel:
     def _draw_manual_files(self):
         """Files whose licence is accepted in person: the application imports, never signs in."""
         tr = self.app.tr
-        pending = [(item, entry) for item in self.models
+        pending = [(item, entry) for item in self.models if self.relevant(item)
                    for entry in item.get('manualFiles') or [] if not entry.get('present')]
         if not pending:
             return
@@ -313,11 +339,12 @@ class ModelsPanel:
                 imgui.text_unformatted(f"{item['id']}: {entry['label']}")
                 if entry.get('note'):
                     imgui.push_text_wrap_pos(0.0)
-                    cyui.text_dim(entry['note'])
+                    cyui.text_dim(tr(entry['note']))
                     imgui.pop_text_wrap_pos()
                 if entry.get('page'):
+                    imgui.push_text_wrap_pos(0.0)
                     cyui.text_faint(entry['page'])
-                    imgui.same_line()
+                    imgui.pop_text_wrap_pos()
                     if cyui.button(widgets.action('Copy the address', cyui.icon.copy, tr), 'ghost', small=True):
                         imgui.set_clipboard_text(entry['page'])
                         cyui.notify(tr('Address copied to the clipboard'), 'success')

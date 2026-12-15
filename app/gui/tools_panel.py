@@ -142,6 +142,11 @@ class ToolsPanel:
             cyui.space(4.0)
 
         values = self.values.setdefault(operation['id'], {})
+        if operation.get('x-cy-validation'):
+            if cyui.button(tr('Show installation requirements'), 'secondary', small=True):
+                self.app.models.focus_operation(operation, values)
+                self.app.select_tab('Installation')
+            cyui.space(4.0)
         imgui.begin_disabled(self.running())
         self.editor.draw(operation, values)
         imgui.end_disabled()

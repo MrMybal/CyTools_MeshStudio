@@ -343,6 +343,108 @@ MESH_STATS = {
 }
 
 
+def research_operations():
+    """Experimental upstream inference paths, separate from the LocalMesh recipes."""
+    seed = INTEGER('Seed (-1 draws one).', 42, -1, 2 ** 31 - 1, **{'x-cy-kind': 'Seed'})
+    image = FILE('Local image, imported automatically for the job.', kind='Image', minLength=1)
+    gpu = INTEGER('GPU index.', 0, 0, 7, advanced=True)
+    file = FILE('Textured mesh in GLB format.')
+    performance = {'low_vram': BOOLEAN('Load models on demand to reduce GPU memory use.', True),
+                   'max_num_tokens': INTEGER('Maximum number of latent tokens.', 49152, 1024, 131072, advanced=True)}
+    sampling = {}
+    for stage, guidance, rescale, shift in [('ss', 7.5, 0.7, 5.), ('shape_slat', 7.5, 0.5, 3.),
+                                             ('tex_slat', 1., 0., 3.)]:
+        sampling.update({
+            stage + '_sampling_steps': INTEGER('Number of sampling steps for this stage.', 12, 1, 100, advanced=True),
+            stage + '_guidance_strength': NUMBER('Classifier-free guidance strength.', guidance, 0, 30, advanced=True),
+            stage + '_guidance_rescale': NUMBER('Guidance rescaling factor.', rescale, 0, 1, advanced=True),
+            stage + '_rescale_t': NUMBER('Time shift towards high noise.', shift, 0.01, 20, advanced=True),
+        })
+
+    def inference(key, name, description, backend, inputs, required, outputs, ram, vram, disk=2):
+        result = operation(key, name, description,
+                           OBJECT({**inputs, 'seed': seed, 'gpu': gpu}, required=required),
+                           OBJECT({**outputs, 'seed': {'type': 'integer'}, 'device': {'type': 'string'}},
+                                  required=[*outputs, 'seed', 'device']), backends=[backend],
+                           resources={'ramBytes': ram * GiB, 'vramBytes': {'auto': vram * GiB},
+                                      'diskBytes': disk * GiB},
+                           category='Texturing' if backend == 'materialanything' else 'Reconstruction')
+        compute = ['CPU', 'CUDA'] if backend == 'idol' else ['CUDA']
+        result['platforms'] = [
+            {'os': 'Windows', 'architecture': 'x64', 'status': 'Experimental', 'computeBackends': compute},
+            {'os': 'Linux', 'architecture': 'x64', 'status': 'Unknown', 'computeBackends': compute},
+            {'os': 'macOS', 'architecture': 'ARM64', 'status': 'Unsupported', 'computeBackends': ['CPU']},
+        ]
+        result['x-cy-validation'] = {'Windows-x64': 'Experimental', 'Linux-x64': 'Unknown',
+                                     'macOS': 'Unsupported', 'inferenceTested': False}
+        result['exclusiveGroups'] = ['meshstudio.inference']
+        return result
+
+    pixal = {'resolution': INTEGER('Cascade resolution.', 1024, enum=[1024, 1536]), **performance, **sampling}
+    yield inference('image_to_mesh_pixal3d', 'Image to mesh (Pixal3D)',
+                    'Experimental. Reconstruct a textured object from one image. Use a cut-out or install RMBG-2.0.',
+                    'pixal3d', {'image': image, **pixal,
+                                'manual_fov': NUMBER('Horizontal field of view in radians. Zero uses MoGe-2.', 0., 0., 3.13),
+                                'mesh_scale': NUMBER('Scale for camera estimation.', 1., 0.01, 100, advanced=True),
+                                'extend_pixel': INTEGER('Additional camera framing in pixels.', 0, 0, 4096, advanced=True),
+                                'image_resolution': INTEGER('Reference width for camera estimation.', 512, 64, 8192, advanced=True)},
+                    ['image'], {'file': file}, 32, 16)
+    yield inference('views_to_mesh_pixal3d', 'Calibrated views to mesh (Pixal3D)',
+                    'Experimental. Select images in camera order and provide transforms.json. File names inside the JSON are ignored.',
+                    'pixal3d', {'images': {**FILES('Ordered local images, imported automatically.', max_items=64), 'minItems': 2},
+                                'transforms': FILE('Local transforms.json in Blender camera convention.', minLength=1),
+                                'num_views': INTEGER('Use the first N views. Zero uses every supplied view.', 0, 0, 64),
+                                **pixal}, ['images', 'transforms'], {'file': file}, 32, 20)
+    yield inference('image_to_mesh_trellis2', 'Image to mesh (Microsoft TRELLIS.2)',
+                    'Experimental. Run the original Microsoft pipeline. Use a cut-out or install RMBG-2.0.',
+                    'trellis2', {'image': image,
+                                 'pipeline_type': STRING('Sampling grid and cascade mode.', '1024_cascade',
+                                                         ['512', '1024', '1024_cascade', '1536_cascade']),
+                                 'texture_size': INTEGER('Texture width in pixels.', 2048, enum=[1024, 2048, 4096, 8192]),
+                                 'target_faces': INTEGER('Target triangle count after simplification.', 1000000, 1000, 5000000),
+                                 'remesh': BOOLEAN('Remesh before baking the textures.', True),
+                                 **performance, **sampling},
+                    ['image'], {'file': file, 'grid_resolution': {'type': 'integer'}}, 24, 24)
+    yield inference('image_to_gaussians_idol', 'Image to Gaussians (Idol)',
+                    'Experimental. Export a 3D Gaussian PLY with camera parameters. Inspect the splats in the 3D viewer.',
+                    'idol', {'image': image, 'device': STRING('Sampling device.', 'cuda', ['cuda', 'cpu']),
+                             'mode': STRING('Choose real for photos or synthetic for renders.', 'real', ['real', 'synthetic']),
+                             'crop_margin': NUMBER('Crop multiplier. Zero follows the selected mode.', 0., 0., 5.),
+                             'steps': INTEGER('Number of sampling steps for this stage.', 50, 1, 250),
+                             'num_gaussians': INTEGER('Gaussian count, a multiple of 32.', 262144, 32768, 1048576),
+                             'cfg_strength': NUMBER('Classifier-free guidance strength.', 3., 0., 30.),
+                             'rescale_t': NUMBER('Time shift towards high noise.', 3., 0.01, 20.),
+                             'dinov3_dtype': STRING('DINOv3 precision.', 'bf16', ['bf16', 'fp32'], advanced=True),
+                             'optimize': BOOLEAN('Use torch.compile for CUDA sampling.', False, advanced=True)},
+                    ['image'], {'file': FILE('Gaussian splats in binary PLY format.'),
+                                'camera_file': FILE('Estimated camera parameters in JSON.'),
+                                'prepared_file': FILE('Cropped image.', kind='Image'),
+                                'gaussians': {'type': 'integer'}}, 12, 10)
+    yield inference('texture_mesh_materialanything', 'Generate PBR materials (Material Anything)',
+                    'Experimental. Predict albedo, roughness, metallic and bump maps from a mesh with UVs and a prompt.',
+                    'materialanything', {
+                        'mesh_file': FILE('Local single mesh with UVs in GLB or OBJ format. Imported automatically.', minLength=1),
+                        'prompt': STRING('Describe the object and its materials.', multiline=True, minLength=1, maxLength=2048),
+                        'texture': FILE('Optional input colour texture. Otherwise use the GLB texture or white.', kind='Image'),
+                        'ddim_steps': INTEGER('DDIM sampling steps.', 50, 1, 200),
+                        'guidance_scale': NUMBER('Classifier-free guidance strength.', 10., 0., 30.),
+                        'a_prompt': STRING('Additional positive prompt.', 'best quality, high quality, extremely detailed, good geometry', advanced=True),
+                        'n_prompt': STRING('Negative prompt.', 'deformed, extra digit, fewer digits, cropped, worst quality, low quality, smoke', advanced=True),
+                        'add_view_to_prompt': BOOLEAN('Describe the current view in the prompt.', True),
+                        'new_strength': NUMBER('Initial generation strength.', 1., 0., 1., advanced=True),
+                        'update_strength': NUMBER('Strength for overlapping regions.', 0.5, 0., 1., advanced=True),
+                        'view_threshold': NUMBER('Visibility threshold.', 0.1, 0., 1., advanced=True),
+                        'blend': NUMBER('Texture blending factor.', 0., 0., 1., advanced=True),
+                        'eta': NUMBER('DDIM noise parameter.', 0., 0., 1., advanced=True),
+                        'dist': NUMBER('Camera distance.', 1.2, 0.1, 10., advanced=True),
+                        'smooth_mask': BOOLEAN('Smooth the projection mask.', False, advanced=True),
+                        'no_update': BOOLEAN('Skip updates to previously projected regions.', False, advanced=True),
+                        'no_repaint': BOOLEAN('Disable repaint after the first view.', False, advanced=True),
+                    }, ['mesh_file', 'prompt'], {'file': file, **{
+                        field + '_file': FILE(field + ' PNG', kind='Image')
+                        for field in ('base_color', 'roughness', 'metallic', 'bump')}}, 20, 16, 5)
+
+
 def new_operations():
     edit_step = {
         'type': 'object',
@@ -473,6 +575,8 @@ def new_operations():
         backends=['wonder3d'],
         resources={'ramBytes': 12 * GiB, 'vramBytes': {'auto': 10 * GiB}, 'diskBytes': 1 * GiB},
         category='Views')
+
+    yield from research_operations()
 
     yield operation(
         'image_to_mesh_hi3dgen', 'Image to mesh (Hi3DGen)',
@@ -730,8 +834,7 @@ def new_operations():
         'upstream sources it needs. Downloads happen here, never during an inference job.',
         OBJECT({
             'engine': STRING('Engine to install.',
-                             enum=['geometry', 'torch-cu124', 'trellis', 'diffusion',
-                                   'wonder3d', 'syncdreamer', 'wham', 'hi3dgen']),
+                             enum=list(json.loads((APP / 'engines.json').read_text('utf-8'))['engines'])),
             'device': STRING('Build the CUDA variant or the CPU variant when the engine offers one.',
                              default='auto', enum=['auto', 'cuda', 'cpu']),
             'repair': BOOLEAN('Reinstall even when the engine reports itself as installed.', False),
@@ -775,7 +878,7 @@ def new_operations():
         'the file, copies it into data/models and records its hash.',
         OBJECT({
             'model': STRING('Model identifier, as list_models reports it.'),
-            'file': STRING('The file downloaded from the official page (.pkl, or the .zip holding it).'),
+            'file': STRING('File downloaded from the official model page.'),
             'target': STRING('Which declared file this is, when the model expects several.', default=''),
         }, required=['model', 'file']),
         OBJECT({
@@ -928,10 +1031,9 @@ def backend_descriptors():
     descriptors = []
     for backend in backend_registry.BACKENDS.values():
         engine = engines.get(backend.engine, {})
-        version = ''
-        for source in (engine.get('sources') or {}).values():
-            version = source['revision']
-            break
+        sources = engine.get('sources', {})
+        source = sources.get('TRELLIS.2') if backend.id == 'trellis2' else next(iter(sources.values()), None)
+        version = source['revision'] if source else ''
         entries = []
         for model_id in backend.models:
             item = models.get(model_id)
@@ -947,7 +1049,8 @@ def backend_descriptors():
                 'runsLocally': True,
                 'installed': item['installed'],
                 'installedSize': item['sizeBytes'],
-                'computeBackends': ['CPU'] if backend.engine == 'geometry' else ['CUDA'],
+                'computeBackends': (['CPU'] if backend.engine == 'geometry' else
+                                    ['CPU', 'CUDA'] if backend.id == 'idol' else ['CUDA']),
             })
         descriptors.append({
             'id': backend.id,
@@ -1004,7 +1107,7 @@ def build():
         'licenseUrl': 'https://github.com/MrMybal/CyTools_MeshStudio/blob/main/LICENSE',
         'executable': 'runtime/python/Scripts/python.exe app/tool.py',
         'standaloneExecutable': 'CyTools_MeshStudio.exe',
-        'distributionStatus': 'Standalone Windows delivery: launcher, ImGui interface, CLI and MCP run. Eight engines built and eighteen of the twenty backends executed here; WHAM waits for the SMPL body model, which is accepted in person. Updates are implemented and tested on a fixture release, never against a published one. The validation report is kept with the installation '
+        'distributionStatus': 'Standalone Windows delivery: launcher, ImGui interface, CLI and MCP run. The Pixal3D, Microsoft TRELLIS.2, Idol and Material Anything integrations are experimental and await real inference validation; WHAM waits for the SMPL body model, which is accepted in person. Updates are implemented and tested on a fixture release, never against a published one. The validation report is kept with the installation '
                               '(data/reports/VALIDATION.md).',
         'categories': ['3d', 'mesh', 'reconstruction', 'rigging', 'texturing'],
         'tags': ['mesh', 'remesh', 'uv', 'pbr', 'rig', 'views', 'workflow', 'imgui'],
